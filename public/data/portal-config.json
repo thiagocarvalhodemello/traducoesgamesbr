@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T18:31:07.240Z",
+  "updatedAt": "2026-11-28T18:36:44.181Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -121,16 +121,56 @@
       "repoOwner": "thiagocarvalhodemello",
       "repoName": "evangelion-jo-ptbr",
       "displayName": "Evangelion Jo Ptbr",
-      "platform": "SNES",
-      "status": "Em Progresso",
-      "progress": 50,
+      "platform": "PSP",
+      "status": "Beta Aberto",
+      "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "",
       "customSummary": "Projeto de tradução hospedado em thiagocarvalhodemello/evangelion-jo-ptbr.",
-      "tags": [],
+      "tags": [
+        "PSP"
+      ],
       "featured": false,
       "visible": true,
       "order": 3,
+      "isDemo": false
+    },
+    {
+      "id": "dragon-ball-z-attack-of-the-saiyans-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "dragon-ball-z-attack-of-the-saiyans-ptbr",
+      "displayName": "Dragon Ball Z Attack Of The Saiyans",
+      "platform": "Nintendo DS",
+      "status": "Beta Aberto",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "",
+      "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Dragon Ball Z: Attack of the Saiyans para Nintendo DS (compatível com versões USA e Europa).",
+      "tags": [
+        "DS"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 4,
+      "isDemo": false
+    },
+    {
+      "id": "bleach-the-3rd-phantom-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "bleach-the-3rd-phantom-ptbr",
+      "displayName": "Bleach The 3rd Phantom",
+      "platform": "Nintendo DS",
+      "status": "Beta Aberto",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "",
+      "customSummary": "Tradução para Português do Brasil (pt-BR) de Bleach: The 3rd Phantom para Nintendo DS.",
+      "tags": [
+        "NDS"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 5,
       "isDemo": false
     }
   ]
