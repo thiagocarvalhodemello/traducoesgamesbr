@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T18:38:40.314Z",
+  "updatedAt": "2026-11-28T18:44:21.825Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -51,72 +51,6 @@
   ],
   "projects": [
     {
-      "id": "exemplo-snes-ptbr",
-      "repoOwner": "thiago-exemplo",
-      "repoName": "snes-jrpg-ptbr",
-      "displayName": "Exemplo: JRPG Clássico 16-Bit (SNES)",
-      "platform": "SNES",
-      "status": "100% Concluído",
-      "progress": 100,
-      "youtubeUrl": "",
-      "coverImageUrl": "./images/cover-snes.svg",
-      "customSummary": "Projeto de exemplo demonstrando como suas traduções do GitHub aparecem no portal com README, releases e vídeo.",
-      "tags": [
-        "SNES",
-        "JRPG",
-        "Patch BPS",
-        "Exemplo"
-      ],
-      "featured": true,
-      "visible": true,
-      "order": 0,
-      "isDemo": true
-    },
-    {
-      "id": "exemplo-ps1-ptbr",
-      "repoOwner": "thiago-exemplo",
-      "repoName": "ps1-horror-ptbr",
-      "displayName": "Exemplo: Survival Horror 32-Bit (PS1)",
-      "platform": "PS1",
-      "status": "Em Progresso",
-      "progress": 72,
-      "youtubeUrl": "",
-      "coverImageUrl": "./images/cover-ps1.svg",
-      "customSummary": "Projeto de exemplo para consoles de 32-bit. Adicione seus repositórios reais pelo Painel ADM e remova os exemplos.",
-      "tags": [
-        "PS1",
-        "xdelta",
-        "Menus & Diálogos",
-        "Exemplo"
-      ],
-      "featured": true,
-      "visible": true,
-      "order": 1,
-      "isDemo": true
-    },
-    {
-      "id": "exemplo-gba-ptbr",
-      "repoOwner": "thiago-exemplo",
-      "repoName": "gba-action-ptbr",
-      "displayName": "Exemplo: Action RPG Portátil (GBA)",
-      "platform": "GBA",
-      "status": "Em Revisão",
-      "progress": 90,
-      "youtubeUrl": "",
-      "coverImageUrl": "./images/cover-gba.svg",
-      "customSummary": "Exemplo de projeto portátil com revisão textual e adaptação de fonte acentuada para Português Brasileiro.",
-      "tags": [
-        "GBA",
-        "IPS",
-        "Fonte Acentuada",
-        "Exemplo"
-      ],
-      "featured": false,
-      "visible": true,
-      "order": 2,
-      "isDemo": true
-    },
-    {
       "id": "evangelion-jo-ptbr",
       "repoOwner": "thiagocarvalhodemello",
       "repoName": "evangelion-jo-ptbr",
@@ -125,14 +59,14 @@
       "status": "Beta Aberto",
       "progress": 100,
       "youtubeUrl": "",
-      "coverImageUrl": "",
+      "coverImageUrl": "https://static.wikia.nocookie.net/evangelion/images/3/35/Cover_-_Evangelion_Jo_%28PlayStation_2%29.jpg/revision/latest?cb=20201113025457",
       "customSummary": "Projeto de tradução hospedado em thiagocarvalhodemello/evangelion-jo-ptbr.",
       "tags": [
         "PSP"
       ],
       "featured": false,
       "visible": true,
-      "order": 3,
+      "order": 0,
       "isDemo": false
     },
     {
@@ -144,14 +78,14 @@
       "status": "Beta Aberto",
       "progress": 100,
       "youtubeUrl": "",
-      "coverImageUrl": "",
+      "coverImageUrl": "https://upload.wikimedia.org/wikipedia/pt/e/ef/DBZ_Attack_of_the_Saiyans_capa.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
       "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Dragon Ball Z: Attack of the Saiyans para Nintendo DS (compatível com versões USA e Europa).",
       "tags": [
         "DS"
       ],
       "featured": false,
       "visible": true,
-      "order": 4,
+      "order": 1,
       "isDemo": false
     },
     {
@@ -170,7 +104,7 @@
       ],
       "featured": false,
       "visible": true,
-      "order": 5,
+      "order": 2,
       "isDemo": false
     }
   ]
