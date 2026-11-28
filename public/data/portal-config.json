@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T13:00:00.000Z",
+  "updatedAt": "2026-11-28T18:31:07.240Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -61,7 +61,12 @@
       "youtubeUrl": "",
       "coverImageUrl": "./images/cover-snes.svg",
       "customSummary": "Projeto de exemplo demonstrando como suas traduções do GitHub aparecem no portal com README, releases e vídeo.",
-      "tags": ["SNES", "JRPG", "Patch BPS", "Exemplo"],
+      "tags": [
+        "SNES",
+        "JRPG",
+        "Patch BPS",
+        "Exemplo"
+      ],
       "featured": true,
       "visible": true,
       "order": 0,
@@ -78,7 +83,12 @@
       "youtubeUrl": "",
       "coverImageUrl": "./images/cover-ps1.svg",
       "customSummary": "Projeto de exemplo para consoles de 32-bit. Adicione seus repositórios reais pelo Painel ADM e remova os exemplos.",
-      "tags": ["PS1", "xdelta", "Menus & Diálogos", "Exemplo"],
+      "tags": [
+        "PS1",
+        "xdelta",
+        "Menus & Diálogos",
+        "Exemplo"
+      ],
       "featured": true,
       "visible": true,
       "order": 1,
@@ -95,11 +105,33 @@
       "youtubeUrl": "",
       "coverImageUrl": "./images/cover-gba.svg",
       "customSummary": "Exemplo de projeto portátil com revisão textual e adaptação de fonte acentuada para Português Brasileiro.",
-      "tags": ["GBA", "IPS", "Fonte Acentuada", "Exemplo"],
+      "tags": [
+        "GBA",
+        "IPS",
+        "Fonte Acentuada",
+        "Exemplo"
+      ],
       "featured": false,
       "visible": true,
       "order": 2,
       "isDemo": true
+    },
+    {
+      "id": "evangelion-jo-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "evangelion-jo-ptbr",
+      "displayName": "Evangelion Jo Ptbr",
+      "platform": "SNES",
+      "status": "Em Progresso",
+      "progress": 50,
+      "youtubeUrl": "",
+      "coverImageUrl": "",
+      "customSummary": "Projeto de tradução hospedado em thiagocarvalhodemello/evangelion-jo-ptbr.",
+      "tags": [],
+      "featured": false,
+      "visible": true,
+      "order": 3,
+      "isDemo": false
     }
   ]
 }
