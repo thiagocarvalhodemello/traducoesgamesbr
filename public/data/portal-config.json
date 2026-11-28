@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T19:03:55.132Z",
+  "updatedAt": "2026-11-28T19:06:25.741Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -105,6 +105,23 @@
       "featured": false,
       "visible": true,
       "order": 2,
+      "isDemo": false
+    },
+    {
+      "id": "hunter-x-hunter-wonder-adventure-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "hunter-x-hunter-wonder-adventure-ptbr",
+      "displayName": "Hunter X Hunter Wonder Adventure",
+      "platform": "PSP",
+      "status": "Beta Aberto",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://static.wikia.nocookie.net/hunterxhunter/images/d/d3/HxH_Wonder_Adventure_Cover.png/revision/latest?cb=20230312023900",
+      "customSummary": "Tradução completa em Português do Brasil (pt-BR) de Hunter × Hunter: Wonder Adventure (PSP).",
+      "tags": [],
+      "featured": false,
+      "visible": true,
+      "order": 3,
       "isDemo": false
     }
   ]
