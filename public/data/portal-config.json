@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T18:36:44.181Z",
+  "updatedAt": "2026-11-28T18:38:40.314Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -163,7 +163,7 @@
       "status": "Beta Aberto",
       "progress": 100,
       "youtubeUrl": "",
-      "coverImageUrl": "",
+      "coverImageUrl": "https://m.media-amazon.com/images/I/81QKp+Er71L._SX522_.jpg",
       "customSummary": "Tradução para Português do Brasil (pt-BR) de Bleach: The 3rd Phantom para Nintendo DS.",
       "tags": [
         "NDS"
