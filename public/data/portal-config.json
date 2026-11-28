@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T19:25:53.905Z",
+  "updatedAt": "2026-11-28T20:47:05.827Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -123,6 +123,25 @@
       "featured": false,
       "visible": true,
       "order": 3,
+      "isDemo": false
+    },
+    {
+      "id": "elliot-pt-br",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "elliot-pt-br",
+      "displayName": "The Adventures of Elliot: The Millennium Tales",
+      "platform": "PS5",
+      "status": "100% Concluído",
+      "progress": 100,
+      "youtubeUrl": "https://youtu.be/KjVfBwJ-6ug",
+      "coverImageUrl": "https://savegamesdigitais.com.br/wp-content/uploads/2026/10/a3b1b6d9544d4389826d6c3968b1bdff-frk985k5hs.jpeg",
+      "customSummary": "Tradução PT-BR para The Adventures of Elliot: The Millennium Tales (PS5 - PPSA32193)",
+      "tags": [
+        "PS5"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 4,
       "isDemo": false
     }
   ]
