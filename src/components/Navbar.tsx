@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Gamepad2,
-  Lock,
-  ShieldCheck,
   Menu,
   X,
   MessageCircle,
@@ -13,7 +11,7 @@ import {
 import { usePortal } from '../context/PortalContext';
 
 export const Navbar: React.FC = () => {
-  const { config, isDraft, adminSession, discardLocalDraft } = usePortal();
+  const { config, isDraft, discardLocalDraft } = usePortal();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -105,27 +103,6 @@ export const Navbar: React.FC = () => {
             <MessageCircle className="h-3.5 w-3.5" />
             Retrogamer POA
           </button>
-
-          <Link
-            to="/admin"
-            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-display text-xs font-bold tracking-wider uppercase transition ${
-              adminSession
-                ? 'border border-[#39ff14]/60 bg-[#39ff14]/15 text-[#39ff14] shadow-[0_0_14px_rgba(57,255,20,0.28)] hover:bg-[#39ff14]/25'
-                : 'border border-[#ff2a85]/55 bg-[#ff2a85]/15 text-[#ff8dc0] hover:border-[#ff2a85] hover:bg-[#ff2a85]/25 hover:text-white'
-            }`}
-          >
-            {adminSession ? (
-              <>
-                <ShieldCheck className="h-4 w-4" />
-                ADM Ativo
-              </>
-            ) : (
-              <>
-                <Lock className="h-3.5 w-3.5" />
-                Painel ADM
-              </>
-            )}
-          </Link>
         </nav>
 
         {/* Mobile menu toggle */}
@@ -164,14 +141,6 @@ export const Navbar: React.FC = () => {
             >
               {config.settings.whatsappGroupName}
             </button>
-            <Link
-              to="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#ff2a85]/60 bg-[#ff2a85]/15 px-3 py-2.5 font-display text-xs font-bold tracking-wider text-white uppercase"
-            >
-              {adminSession ? <ShieldCheck className="h-4 w-4 text-[#39ff14]" /> : <Lock className="h-4 w-4 text-[#ff2a85]" />}
-              {adminSession ? 'Painel ADM (Ativo)' : 'Acessar Painel ADM'}
-            </Link>
           </div>
         </div>
       )}

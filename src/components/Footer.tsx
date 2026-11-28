@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Gamepad2, Github, MessageCircle, Youtube, Lock } from 'lucide-react';
+import { Gamepad2, Github, MessageCircle, Youtube, Lock, ShieldCheck } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 
 export const Footer: React.FC = () => {
-  const { config } = usePortal();
+  const { config, adminSession } = usePortal();
   const { settings } = config;
 
   return (
@@ -80,10 +80,23 @@ export const Footer: React.FC = () => {
               )}
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-2 rounded-md border border-[#ff2a85]/40 bg-[#ff2a85]/10 px-3 py-2 text-xs font-medium text-[#ff99c8] transition hover:border-[#ff2a85] hover:text-white"
+                className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition ${
+                  adminSession
+                    ? 'border border-[#39ff14]/60 bg-[#39ff14]/15 text-[#39ff14] shadow-[0_0_12px_rgba(57,255,20,0.22)] hover:bg-[#39ff14]/25'
+                    : 'border border-[#ff2a85]/40 bg-[#ff2a85]/10 text-[#ff99c8] hover:border-[#ff2a85] hover:text-white'
+                }`}
               >
-                <Lock className="h-3.5 w-3.5" />
-                Painel ADM
+                {adminSession ? (
+                  <>
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    ADM Ativo
+                  </>
+                ) : (
+                  <>
+                    <Lock className="h-3.5 w-3.5" />
+                    Painel ADM
+                  </>
+                )}
               </Link>
             </div>
             <p className="font-mono-code text-xs text-slate-500">

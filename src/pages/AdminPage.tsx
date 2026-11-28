@@ -37,7 +37,6 @@ import type {
 } from '../types/portal';
 import {
   commitPortalConfig,
-  detectRepoFromLocation,
   fetchUserRepos,
 } from '../utils/githubApi';
 import { resolveAssetUrl } from '../utils/assetUrl';
@@ -89,19 +88,11 @@ export const AdminPage: React.FC = () => {
     logout,
   } = usePortal();
 
-  const detected = useMemo(() => detectRepoFromLocation(), []);
-
-  // Login state
+  // Login state (sem dados pré-preenchidos expostos ao público)
   const [tokenInput, setTokenInput] = useState('');
-  const [ownerInput, setOwnerInput] = useState(
-    config.settings.portalRepoOwner || detected.owner || '',
-  );
-  const [repoInput, setRepoInput] = useState(
-    config.settings.portalRepoName || detected.repo || 'traducoesgamesbr',
-  );
-  const [branchInput, setBranchInput] = useState(
-    config.settings.portalRepoBranch || 'main',
-  );
+  const [ownerInput, setOwnerInput] = useState('');
+  const [repoInput, setRepoInput] = useState('');
+  const [branchInput, setBranchInput] = useState('');
   const [rememberSession, setRememberSession] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -119,7 +110,7 @@ export const AdminPage: React.FC = () => {
 
   // GitHub Repo Discovery
   const [ghSearchUser, setGhSearchUser] = useState(
-    config.settings.githubUsername || ownerInput || '',
+    config.settings.githubUsername || '',
   );
   const [ghRepos, setGhRepos] = useState<GitHubRepoData[]>([]);
   const [ghRepoFilter, setGhRepoFilter] = useState('');
@@ -164,15 +155,21 @@ export const AdminPage: React.FC = () => {
         branch: branchInput,
         remember: rememberSession,
       });
+      const submittedOwner = ownerInput.trim();
+      const submittedRepo = repoInput.trim();
+      const submittedBranch = branchInput.trim() || 'main';
       setTokenInput('');
+      setOwnerInput('');
+      setRepoInput('');
+      setBranchInput('');
       setDraft((prev) => ({
         ...prev,
         settings: {
           ...prev.settings,
-          portalRepoOwner: ownerInput.trim(),
-          portalRepoName: repoInput.trim(),
-          portalRepoBranch: branchInput.trim() || 'main',
-          githubUsername: prev.settings.githubUsername || ownerInput.trim(),
+          portalRepoOwner: submittedOwner,
+          portalRepoName: submittedRepo,
+          portalRepoBranch: submittedBranch,
+          githubUsername: prev.settings.githubUsername || submittedOwner,
         },
       }));
     } catch (err) {
@@ -478,6 +475,14 @@ export const AdminPage: React.FC = () => {
     [draft.carousel, editingSlideId],
   );
 
+  const handleLogout = () => {
+    setTokenInput('');
+    setOwnerInput('');
+    setRepoInput('');
+    setBranchInput('');
+    logout();
+  };
+
   // AUTH GATE
   if (!adminSession) {
     return (
@@ -488,9 +493,6 @@ export const AdminPage: React.FC = () => {
               <KeyRound className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono-code text-xs text-[#00f0ff] uppercase">
-                // ACESSO RESTRITO AO PROPRIETÁRIO
-              </span>
               <h1 className="font-display text-2xl font-black text-white">
                 Painel ADM — Thiago Games Traduções
               </h1>
@@ -501,7 +503,7 @@ export const AdminPage: React.FC = () => {
             Somente quem possui permissão de escrita (<code className="text-[#00f0ff]">push / admin</code>) no repositório do portal no GitHub consegue autenticar e publicar alterações no site oficial.
           </p>
 
-          <form onSubmit={handleGitHubLogin} className="mt-6 space-y-4">
+          <form onSubmit={handleGitHubLogin} autoComplete="off" className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <label className="mb-1.5 block font-mono-code text-xs text-slate-300">
@@ -510,9 +512,10 @@ export const AdminPage: React.FC = () => {
                 <input
                   type="text"
                   required
+                  autoComplete="off"
                   value={ownerInput}
                   onChange={(e) => setOwnerInput(e.target.value)}
-                  placeholder="seu-usuario"
+                  placeholder=""
                   className="w-full rounded-lg border border-[#00f0ff]/35 bg-[#07060f] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00f0ff]"
                 />
               </div>
@@ -523,9 +526,10 @@ export const AdminPage: React.FC = () => {
                 <input
                   type="text"
                   required
+                  autoComplete="off"
                   value={repoInput}
                   onChange={(e) => setRepoInput(e.target.value)}
-                  placeholder="traducoesgamesbr"
+                  placeholder=""
                   className="w-full rounded-lg border border-[#00f0ff]/35 bg-[#07060f] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00f0ff]"
                 />
               </div>
@@ -536,9 +540,10 @@ export const AdminPage: React.FC = () => {
                 <input
                   type="text"
                   required
+                  autoComplete="off"
                   value={branchInput}
                   onChange={(e) => setBranchInput(e.target.value)}
-                  placeholder="main"
+                  placeholder=""
                   className="w-full rounded-lg border border-[#00f0ff]/35 bg-[#07060f] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00f0ff]"
                 />
               </div>
@@ -551,9 +556,10 @@ export const AdminPage: React.FC = () => {
               <input
                 type="password"
                 required
+                autoComplete="new-password"
                 value={tokenInput}
                 onChange={(e) => setTokenInput(e.target.value)}
-                placeholder="github_pat_... ou ghp_..."
+                placeholder=""
                 className="w-full rounded-lg border border-[#ff2a85]/45 bg-[#07060f] px-3.5 py-2.5 font-mono-code text-sm text-white outline-none focus:border-[#ff2a85]"
               />
             </div>
@@ -603,30 +609,6 @@ export const AdminPage: React.FC = () => {
               </button>
             </div>
           </form>
-
-          {/* Como gerar token */}
-          <div className="mt-8 rounded-xl border border-[#00f0ff]/25 bg-[#07060f]/90 p-5 text-xs leading-relaxed text-slate-300">
-            <h2 className="font-display text-sm font-bold text-[#00f0ff]">
-              Como criar seu Token (PAT) seguro em 30 segundos:
-            </h2>
-            <ol className="mt-2.5 list-decimal space-y-1.5 pl-4">
-              <li>
-                Acesse no GitHub:{' '}
-                <span className="font-mono-code text-[#ffe600]">
-                  Settings → Developer settings → Personal access tokens → Fine-grained tokens
-                </span>
-              </li>
-              <li>
-                Em <strong>Repository access</strong>, selecione{' '}
-                <span className="text-white">Only select repositories</span> e escolha o repositório{' '}
-                <span className="font-mono-code text-[#39ff14]">traducoesgamesbr</span>.
-              </li>
-              <li>
-                Em <strong>Repository permissions → Contents</strong>, marque{' '}
-                <span className="text-white">Read and write</span> e gere o token.
-              </li>
-            </ol>
-          </div>
         </div>
       </main>
     );
@@ -707,7 +689,7 @@ export const AdminPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={logout}
+              onClick={handleLogout}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-xs text-slate-300 transition hover:border-[#ff2a85] hover:text-white"
             >
               <LogOut className="h-4 w-4" />
