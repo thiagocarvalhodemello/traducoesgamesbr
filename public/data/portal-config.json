@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T19:02:17.429Z",
+  "updatedAt": "2026-11-28T19:03:55.132Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -20,7 +20,7 @@
       "title": "Thiago Games Traduções",
       "subtitle": "Central de ROM Hacking, patches PT-BR, releases do GitHub e vídeos de gameplay em um só portal.",
       "badge": "NOVIDADES DO PORTAL",
-      "imageUrl": "https://www.youtube.com/live/KjVfBwJ-6ug?si=BN9dYOXTizVH2P0S",
+      "imageUrl": "./images/slide-portal.svg",
       "linkUrl": "#projetos",
       "ctaLabel": "Ver Traduções",
       "active": true,
@@ -32,8 +32,8 @@
       "subtitle": "Cada projeto conta com página própria sincronizada com o GitHub e player de vídeo configurado pelo Painel ADM.",
       "badge": "GAMEPLAY PT-BR",
       "imageUrl": "./images/slide-youtube.svg",
-      "linkUrl": "#/projeto/exemplo-snes-ptbr",
-      "ctaLabel": "Ver Página Exemplo",
+      "linkUrl": "https://www.youtube.com/live/KjVfBwJ-6ug?si=BN9dYOXTizVH2P0S",
+      "ctaLabel": "Assistir video",
       "active": true,
       "order": 1
     },
