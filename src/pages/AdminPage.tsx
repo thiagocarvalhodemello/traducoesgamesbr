@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUp,
   CheckCircle2,
+  Clock,
   Download,
   ExternalLink,
   Eye,
@@ -1222,7 +1223,87 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 2: CARROSSEL DE NOVIDADES */}
       {activeTab === 'carousel' && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
+        <div className="mt-6 space-y-6">
+          {/* Tempo de troca do carrossel */}
+          <div className="cyber-panel rounded-2xl p-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="flex items-center gap-2 font-display text-base font-bold text-white">
+                  <Clock className="h-5 w-5 text-[#00f0ff]" />
+                  Tempo de Troca do Carrossel
+                </h2>
+                <p className="mt-1 font-mono-code text-xs text-slate-300">
+                  {(draft.settings.carouselIntervalSeconds ?? 6) === 0
+                    ? 'Troca automática desativada (apenas manual)'
+                    : `Troca automática a cada ${Math.min(60, Math.max(2, draft.settings.carouselIntervalSeconds ?? 6))} segundos (pausa ao passar o mouse)`}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex items-center gap-2 rounded-lg border border-[#00f0ff]/40 bg-[#07060f] px-3 py-1.5">
+                  <input
+                    type="number"
+                    min={0}
+                    max={60}
+                    step={1}
+                    aria-label="Tempo de troca do carrossel em segundos"
+                    value={draft.settings.carouselIntervalSeconds ?? 6}
+                    onChange={(e) => {
+                      const raw = Number(e.target.value);
+                      const clamped = Number.isNaN(raw)
+                        ? 6
+                        : Math.min(60, Math.max(0, Math.round(raw)));
+                      updateDraft((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          carouselIntervalSeconds: clamped,
+                        },
+                      }));
+                    }}
+                    className="w-16 bg-transparent font-mono-code text-sm font-bold text-[#00f0ff] outline-none"
+                  />
+                  <span className="font-mono-code text-xs text-slate-400">seg</span>
+                </div>
+
+                {[
+                  { label: 'Manual (0s)', value: 0 },
+                  { label: '3s', value: 3 },
+                  { label: '5s', value: 5 },
+                  { label: '6s', value: 6 },
+                  { label: '10s', value: 10 },
+                  { label: '15s', value: 15 },
+                ].map((preset) => {
+                  const currentVal = draft.settings.carouselIntervalSeconds ?? 6;
+                  const active = currentVal === preset.value;
+                  return (
+                    <button
+                      key={preset.value}
+                      type="button"
+                      onClick={() =>
+                        updateDraft((prev) => ({
+                          ...prev,
+                          settings: {
+                            ...prev.settings,
+                            carouselIntervalSeconds: preset.value,
+                          },
+                        }))
+                      }
+                      className={`cursor-pointer rounded-lg border px-3 py-1.5 font-mono-code text-xs font-semibold transition ${
+                        active
+                          ? 'border-[#00f0ff] bg-[#00f0ff]/20 text-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.28)]'
+                          : 'border-slate-700 bg-[#07060f] text-slate-300 hover:border-[#00f0ff]/50'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
           <div className="cyber-panel rounded-2xl p-5 lg:col-span-5">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-bold text-white">
@@ -1460,6 +1541,7 @@ export const AdminPage: React.FC = () => {
                 Selecione um slide ao lado para editar sua imagem por URL, título e link, ou clique em <strong>Novo Slide</strong>.
               </div>
             )}
+          </div>
           </div>
         </div>
       )}

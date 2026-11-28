@@ -10,6 +10,7 @@ export interface PortalSettings {
   whatsappRoleLabel: string;
   whatsappInviteUrl: string;
   youtubeChannelUrl: string;
+  carouselIntervalSeconds?: number;
 }
 
 export interface CarouselSlide {

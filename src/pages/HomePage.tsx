@@ -180,7 +180,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Carrossel de Novidades */}
-      <NewsCarousel slides={config.carousel} />
+      <NewsCarousel
+        slides={config.carousel}
+        intervalSeconds={config.settings.carouselIntervalSeconds}
+      />
 
       {/* Catálogo de Projetos do GitHub */}
       <section id="projetos" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">

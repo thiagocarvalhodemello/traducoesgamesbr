@@ -12,7 +12,8 @@
     "whatsappGroupName": "Grupo Retrogamer POA",
     "whatsappRoleLabel": "ADM Grupo WhatsApp",
     "whatsappInviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
-    "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK"
+    "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
+    "carouselIntervalSeconds": 6
   },
   "carousel": [
     {

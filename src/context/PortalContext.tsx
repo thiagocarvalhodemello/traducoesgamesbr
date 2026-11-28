@@ -22,6 +22,7 @@ const FALLBACK_CONFIG: PortalConfig = {
     whatsappRoleLabel: 'ADM Grupo WhatsApp',
     whatsappInviteUrl: '',
     youtubeChannelUrl: '',
+    carouselIntervalSeconds: 6,
   },
   carousel: [],
   projects: [],

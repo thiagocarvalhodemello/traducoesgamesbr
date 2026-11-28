@@ -6,9 +6,13 @@ import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface NewsCarouselProps {
   slides: CarouselSlide[];
+  intervalSeconds?: number;
 }
 
-export const NewsCarousel: React.FC<NewsCarouselProps> = ({ slides }) => {
+export const NewsCarousel: React.FC<NewsCarouselProps> = ({
+  slides,
+  intervalSeconds,
+}) => {
   const activeSlides = useMemo(
     () => [...slides].filter((s) => s.active).sort((a, b) => a.order - b.order),
     [slides],
@@ -17,6 +21,11 @@ export const NewsCarousel: React.FC<NewsCarouselProps> = ({ slides }) => {
   const [paused, setPaused] = useState(false);
   const navigate = useNavigate();
 
+  const effectiveSeconds =
+    typeof intervalSeconds === 'number' && !Number.isNaN(intervalSeconds)
+      ? intervalSeconds
+      : 6;
+
   useEffect(() => {
     if (index >= activeSlides.length) {
       setIndex(0);
@@ -24,12 +33,13 @@ export const NewsCarousel: React.FC<NewsCarouselProps> = ({ slides }) => {
   }, [activeSlides.length, index]);
 
   useEffect(() => {
-    if (activeSlides.length <= 1 || paused) return;
+    if (activeSlides.length <= 1 || paused || effectiveSeconds <= 0) return;
+    const clampedMs = Math.min(60, Math.max(2, effectiveSeconds)) * 1000;
     const timer = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % activeSlides.length);
-    }, 6500);
+    }, clampedMs);
     return () => window.clearInterval(timer);
-  }, [activeSlides.length, paused]);
+  }, [activeSlides.length, paused, effectiveSeconds]);
 
   if (activeSlides.length === 0) {
     return null;
