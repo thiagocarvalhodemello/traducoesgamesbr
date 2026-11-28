@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T19:06:25.741Z",
+  "updatedAt": "2026-11-28T19:13:20.889Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -13,7 +13,7 @@
     "whatsappRoleLabel": "ADM Grupo WhatsApp",
     "whatsappInviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
     "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
-    "carouselIntervalSeconds": 6
+    "carouselIntervalSeconds": 4
   },
   "carousel": [
     {
