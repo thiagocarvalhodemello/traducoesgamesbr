@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T20:47:05.827Z",
+  "updatedAt": "2026-11-28T20:49:27.008Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -55,7 +55,7 @@
       "id": "evangelion-jo-ptbr",
       "repoOwner": "thiagocarvalhodemello",
       "repoName": "evangelion-jo-ptbr",
-      "displayName": "Evangelion Jo Ptbr",
+      "displayName": "Evangelion Jo",
       "platform": "PSP",
       "status": "Beta Aberto",
       "progress": 100,
