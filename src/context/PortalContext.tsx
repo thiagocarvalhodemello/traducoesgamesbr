@@ -1,0 +1,255 @@
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import type { AdminSession, PortalConfig } from '../types/portal';
+import { verifyAdminAccess } from '../utils/githubApi';
+
+const DRAFT_STORAGE_KEY = 'tgt_portal_draft_v1';
+const SESSION_STORAGE_KEY = 'tgt_admin_session_v1';
+
+const FALLBACK_CONFIG: PortalConfig = {
+  version: 1,
+  updatedAt: new Date().toISOString(),
+  settings: {
+    siteName: 'Thiago Games Traduções',
+    tagline:
+      'Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.',
+    heroDescription:
+      'Central oficial dos projetos de tradução e localização de games no GitHub.',
+    githubUsername: '',
+    portalRepoOwner: '',
+    portalRepoName: 'traducoesgamesbr',
+    portalRepoBranch: 'main',
+    whatsappGroupName: 'Grupo Retrogamer POA',
+    whatsappRoleLabel: 'ADM Grupo WhatsApp',
+    whatsappInviteUrl: '',
+    youtubeChannelUrl: '',
+  },
+  carousel: [],
+  projects: [],
+};
+
+interface PortalContextValue {
+  config: PortalConfig;
+  loading: boolean;
+  isDraft: boolean;
+  adminSession: AdminSession | null;
+  saveLocalDraft: (next: PortalConfig) => void;
+  discardLocalDraft: () => Promise<void>;
+  applyPublishedConfig: (next: PortalConfig) => void;
+  loginWithGitHub: (params: {
+    token: string;
+    repoOwner: string;
+    repoName: string;
+    branch: string;
+    remember: boolean;
+  }) => Promise<void>;
+  loginLocalDemo: (params: {
+    repoOwner?: string;
+    repoName?: string;
+    branch?: string;
+  }) => void;
+  logout: () => void;
+}
+
+const PortalContext = createContext<PortalContextValue | undefined>(undefined);
+
+function loadStoredSession(): AdminSession | null {
+  try {
+    const fromSession = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (fromSession) return JSON.parse(fromSession) as AdminSession;
+    const fromLocal = localStorage.getItem(SESSION_STORAGE_KEY);
+    if (fromLocal) return JSON.parse(fromLocal) as AdminSession;
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [config, setConfig] = useState<PortalConfig>(FALLBACK_CONFIG);
+  const [loading, setLoading] = useState(true);
+  const [isDraft, setIsDraft] = useState(false);
+  const [adminSession, setAdminSession] = useState<AdminSession | null>(loadStoredSession);
+
+  const fetchBaseConfig = useCallback(async (): Promise<PortalConfig> => {
+    const base = import.meta.env.BASE_URL || '/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    const res = await fetch(`${normalizedBase}data/portal-config.json?t=${Date.now()}`);
+    if (!res.ok) {
+      throw new Error('Não foi possível carregar portal-config.json');
+    }
+    const baseConfig = (await res.json()) as PortalConfig;
+
+    // Se o repositório estiver configurado, verifica silenciosamente se há versão mais recente no raw GitHub
+    const { portalRepoOwner, portalRepoName, portalRepoBranch } = baseConfig.settings;
+    if (portalRepoOwner && portalRepoName) {
+      try {
+        const rawRes = await fetch(
+          `https://raw.githubusercontent.com/${encodeURIComponent(portalRepoOwner)}/${encodeURIComponent(portalRepoName)}/${encodeURIComponent(portalRepoBranch || 'main')}/public/data/portal-config.json?t=${Date.now()}`,
+        );
+        if (rawRes.ok) {
+          const remoteConfig = (await rawRes.json()) as PortalConfig;
+          if (
+            remoteConfig.updatedAt &&
+            (!baseConfig.updatedAt ||
+              Date.parse(remoteConfig.updatedAt) > Date.parse(baseConfig.updatedAt))
+          ) {
+            return remoteConfig;
+          }
+        }
+      } catch {
+        // Fallback silencioso para o arquivo local empacotado
+      }
+    }
+
+    return baseConfig;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const draftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (draftRaw) {
+          const parsedDraft = JSON.parse(draftRaw) as PortalConfig;
+          if (active) {
+            setConfig(parsedDraft);
+            setIsDraft(true);
+            setLoading(false);
+          }
+          return;
+        }
+        const loaded = await fetchBaseConfig();
+        if (active) {
+          setConfig(loaded);
+          setIsDraft(false);
+        }
+      } catch {
+        // mantém FALLBACK_CONFIG se falhar
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [fetchBaseConfig]);
+
+  const saveLocalDraft = useCallback((next: PortalConfig) => {
+    const stamped: PortalConfig = {
+      ...next,
+      updatedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(stamped));
+    setConfig(stamped);
+    setIsDraft(true);
+  }, []);
+
+  const discardLocalDraft = useCallback(async () => {
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    setIsDraft(false);
+    try {
+      const loaded = await fetchBaseConfig();
+      setConfig(loaded);
+    } catch {
+      // ignore
+    }
+  }, [fetchBaseConfig]);
+
+  const applyPublishedConfig = useCallback((next: PortalConfig) => {
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    setConfig(next);
+    setIsDraft(false);
+  }, []);
+
+  const loginWithGitHub = useCallback(
+    async ({
+      token,
+      repoOwner,
+      repoName,
+      branch,
+      remember,
+    }: {
+      token: string;
+      repoOwner: string;
+      repoName: string;
+      branch: string;
+      remember: boolean;
+    }) => {
+      const { user } = await verifyAdminAccess(token, repoOwner, repoName);
+      const session: AdminSession = {
+        mode: 'github',
+        token: token.trim(),
+        username: user.login,
+        avatarUrl: user.avatar_url,
+        repoOwner: repoOwner.trim(),
+        repoName: repoName.trim(),
+        branch: branch.trim() || 'main',
+      };
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      const storage = remember ? localStorage : sessionStorage;
+      storage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+      setAdminSession(session);
+    },
+    [],
+  );
+
+  const loginLocalDemo = useCallback(
+    ({
+      repoOwner = '',
+      repoName = 'traducoesgamesbr',
+      branch = 'main',
+    }: {
+      repoOwner?: string;
+      repoName?: string;
+      branch?: string;
+    }) => {
+      const session: AdminSession = {
+        mode: 'local-demo',
+        token: '',
+        username: 'Thiago (Modo Local)',
+        avatarUrl: '',
+        repoOwner,
+        repoName,
+        branch,
+      };
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+      setAdminSession(session);
+    },
+    [],
+  );
+
+  const logout = useCallback(() => {
+    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    setAdminSession(null);
+  }, []);
+
+  return (
+    <PortalContext.Provider
+      value={{
+        config,
+        loading,
+        isDraft,
+        adminSession,
+        saveLocalDraft,
+        discardLocalDraft,
+        applyPublishedConfig,
+        loginWithGitHub,
+        loginLocalDemo,
+        logout,
+      }}
+    >
+      {children}
+    </PortalContext.Provider>
+  );
+};
+
+export function usePortal(): PortalContextValue {
+  const ctx = useContext(PortalContext);
+  if (!ctx) {
+    throw new Error('usePortal deve ser usado dentro de PortalProvider');
+  }
+  return ctx;
+}

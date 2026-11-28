@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="gPs1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e0722"/><stop offset="100%" stop-color="#0b1026"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#gPs1)"/>
+  <rect x="44" y="42" width="712" height="366" rx="14" fill="none" stroke="#ff2a85" stroke-width="2" stroke-opacity="0.55"/>
+  <circle cx="620" cy="195" r="85" fill="#0d0a1f" stroke="#00f0ff" stroke-width="3"/>
+  <circle cx="620" cy="195" r="24" fill="#141030" stroke="#ff2a85" stroke-width="3"/>
+  <circle cx="620" cy="195" r="8" fill="#07060f"/>
+  <text x="80" y="130" fill="#ff2a85" font-family="monospace" font-size="18" letter-spacing="3">PLAYSTATION · 32-BIT CD</text>
+  <text x="80" y="205" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="44">SURVIVAL HORROR</text>
+  <text x="80" y="255" fill="#00f0ff" font-family="sans-serif" font-weight="800" font-size="34">DUBLADO &amp; LEGENDADO</text>
+  <text x="80" y="310" fill="#94a3b8" font-family="monospace" font-size="16">PROJETO EXEMPLO // CONECTE SEU REPO NO PAINEL ADM</text>
+</svg>

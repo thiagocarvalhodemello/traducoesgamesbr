@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #07060f;
+  --bg-surface: #0d0a1f;
+  --bg-elevated: #141030;
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff2a85;
+  --neon-yellow: #ffe600;
+  --neon-green: #39ff14;
+  --neon-purple: #9d4edd;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: #e2e8f0;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: 'Orbitron', system-ui, sans-serif;
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle CRT scanline texture */
+.crt-overlay {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.22) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Synthwave perspective grid backdrop */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 42, 133, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Chamfered Cyberpunk Card */
+.cyber-card {
+  background: linear-gradient(155deg, rgba(20, 16, 48, 0.92), rgba(10, 8, 24, 0.96));
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  box-shadow:
+    0 0 0 1px rgba(157, 78, 221, 0.12),
+    0 12px 32px -12px rgba(0, 0, 0, 0.85);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow:
+    0 0 24px -6px rgba(0, 240, 255, 0.35),
+    0 0 16px -8px rgba(255, 42, 133, 0.35);
+}
+
+.cyber-panel {
+  background: linear-gradient(160deg, rgba(16, 12, 38, 0.92), rgba(8, 6, 18, 0.96));
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.65), 0 0 24px rgba(0, 240, 255, 0.3);
+}
+
+.neon-text-pink {
+  text-shadow: 0 0 10px rgba(255, 42, 133, 0.65), 0 0 24px rgba(255, 42, 133, 0.35);
+}
+
+.neon-text-green {
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.6), 0 0 22px rgba(57, 255, 20, 0.25);
+}
+
+.neon-btn-cyan {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.18), rgba(157, 78, 221, 0.22));
+  border: 1px solid rgba(0, 240, 255, 0.65);
+  color: #e0faff;
+  box-shadow: 0 0 18px -4px rgba(0, 240, 255, 0.45);
+  transition: all 0.2s ease;
+}
+
+.neon-btn-cyan:hover:not(:disabled) {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.32), rgba(157, 78, 221, 0.38));
+  box-shadow: 0 0 26px -2px rgba(0, 240, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.neon-btn-pink {
+  background: linear-gradient(90deg, rgba(255, 42, 133, 0.22), rgba(157, 78, 221, 0.26));
+  border: 1px solid rgba(255, 42, 133, 0.7);
+  color: #ffe4f1;
+  box-shadow: 0 0 18px -4px rgba(255, 42, 133, 0.45);
+  transition: all 0.2s ease;
+}
+
+.neon-btn-pink:hover:not(:disabled) {
+  background: linear-gradient(90deg, rgba(255, 42, 133, 0.36), rgba(157, 78, 221, 0.42));
+  box-shadow: 0 0 26px -2px rgba(255, 42, 133, 0.75);
+  transform: translateY(-1px);
+}
+
+/* Custom cyberpunk scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07060f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f0ff, #ff2a85);
+  border-radius: 9999px;
+}
+
+/* Rendered GitHub README Markdown */
+.cyber-markdown {
+  color: #cbd5e1;
+  line-height: 1.75;
+  font-size: 0.98rem;
+}
+
+.cyber-markdown h1,
+.cyber-markdown h2,
+.cyber-markdown h3,
+.cyber-markdown h4 {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  color: #f8fafc;
+  margin-top: 1.65em;
+  margin-bottom: 0.65em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cyber-markdown h1 {
+  font-size: 1.75rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.28);
+  padding-bottom: 0.45rem;
+}
+
+.cyber-markdown h2 {
+  font-size: 1.35rem;
+  color: #00f0ff;
+  border-bottom: 1px solid rgba(157, 78, 221, 0.25);
+  padding-bottom: 0.3rem;
+}
+
+.cyber-markdown h3 {
+  font-size: 1.12rem;
+  color: #ff69b4;
+}
+
+.cyber-markdown p {
+  margin-bottom: 1rem;
+}
+
+.cyber-markdown a {
+  color: #00f0ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cyber-markdown a:hover {
+  color: #ffe600;
+}
+
+.cyber-markdown ul,
+.cyber-markdown ol {
+  margin: 0.75rem 0 1rem 1.35rem;
+}
+
+.cyber-markdown ul {
+  list-style: disc;
+}
+
+.cyber-markdown ol {
+  list-style: decimal;
+}
+
+.cyber-markdown li {
+  margin-bottom: 0.35rem;
+}
+
+.cyber-markdown code {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  color: #7df9ff;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.86em;
+}
+
+.cyber-markdown pre {
+  background: #06050d;
+  border: 1px solid rgba(157, 78, 221, 0.35);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+}
+
+.cyber-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+}
+
+.cyber-markdown blockquote {
+  border-left: 3px solid #ff2a85;
+  background: rgba(255, 42, 133, 0.08);
+  padding: 0.65rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.4rem 0.4rem 0;
+  color: #f1f5f9;
+}
+
+.cyber-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.92rem;
+}
+
+.cyber-markdown th,
+.cyber-markdown td {
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.cyber-markdown th {
+  background: rgba(0, 240, 255, 0.1);
+  color: #00f0ff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.82rem;
+}
+
+.cyber-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  margin: 0.75rem 0;
+}
+
+.cyber-markdown hr {
+  border: none;
+  border-top: 1px solid rgba(0, 240, 255, 0.22);
+  margin: 1.5rem 0;
+}

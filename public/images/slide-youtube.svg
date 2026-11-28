@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090516"/>
+      <stop offset="55%" stop-color="#22092c"/>
+      <stop offset="100%" stop-color="#081426"/>
+    </linearGradient>
+    <filter id="neonPink">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="560" fill="url(#bg2)"/>
+  <g stroke="#00f0ff" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 80h1280M0 160h1280M0 240h1280M0 320h1280M0 400h1280M0 480h1280"/>
+    <path d="M160 0v560M320 0v560M480 0v560M640 0v560M800 0v560M960 0v560M1120 0v560"/>
+  </g>
+  <!-- Arcade CRT Monitor -->
+  <g transform="translate(755,105)">
+    <rect x="0" y="0" width="430" height="310" rx="22" fill="#0d0a1f" stroke="#ff2a85" stroke-width="4" filter="url(#neonPink)"/>
+    <rect x="24" y="24" width="382" height="225" rx="14" fill="#050b18" stroke="#00f0ff" stroke-width="2.5"/>
+    <!-- YouTube Play Emblem inside CRT -->
+    <rect x="148" y="88" width="134" height="92" rx="20" fill="#ff2a85" opacity="0.9"/>
+    <polygon points="200,112 200,156 240,134" fill="#ffffff"/>
+    <text x="45" y="284" fill="#ffe600" font-family="monospace" font-size="16" letter-spacing="3">GAMEPLAY PT-BR // 60FPS</text>
+    <circle cx="385" cy="279" r="7" fill="#39ff14"/>
+  </g>
+  <text x="84" y="150" fill="#ff2a85" font-family="monospace" font-size="18" letter-spacing="4">// DEMONSTRAÇÕES EM VÍDEO</text>
+  <text x="84" y="224" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="50">TESTE AS TRADUÇÕES</text>
+  <text x="84" y="284" fill="#ffe600" font-family="sans-serif" font-weight="900" font-size="48">DIRETO NO PORTAL</text>
+  <text x="84" y="340" fill="#cbd5e1" font-family="monospace" font-size="19">YOUTUBE INTEGRADO EM CADA PROJETO DO GITHUB</text>
+</svg>

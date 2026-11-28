@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07060f"/>
+      <stop offset="50%" stop-color="#140c2e"/>
+      <stop offset="100%" stop-color="#091529"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe600"/>
+      <stop offset="45%" stop-color="#ff2a85"/>
+      <stop offset="100%" stop-color="#9d4edd"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#190e38" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#07060f"/>
+    </linearGradient>
+    <filter id="glowCyan">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="560" fill="url(#bg)"/>
+  <!-- Stars -->
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="120" cy="70" r="1.5"/><circle cx="260" cy="40" r="2"/><circle cx="410" cy="95" r="1.2"/>
+    <circle cx="880" cy="60" r="2"/><circle cx="1040" cy="110" r="1.5"/><circle cx="1180" cy="48" r="2"/>
+    <circle cx="740" cy="45" r="1.4"/><circle cx="540" cy="65" r="1.8"/><circle cx="190" cy="145" r="1.2"/>
+  </g>
+  <!-- Synthwave Sun -->
+  <circle cx="960" cy="280" r="155" fill="url(#sun)" opacity="0.92"/>
+  <g fill="#0d081d">
+    <rect x="790" y="265" width="340" height="8"/>
+    <rect x="790" y="290" width="340" height="12"/>
+    <rect x="790" y="320" width="340" height="16"/>
+    <rect x="790" y="355" width="340" height="22"/>
+  </g>
+  <!-- Floor & Perspective Grid -->
+  <rect x="0" y="340" width="1280" height="220" fill="url(#floor)"/>
+  <line x1="0" y1="340" x2="1280" y2="340" stroke="#00f0ff" stroke-width="2.5" filter="url(#glowCyan)"/>
+  <g stroke="#ff2a85" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="640" y1="340" x2="-120" y2="560"/>
+    <line x1="640" y1="340" x2="140" y2="560"/>
+    <line x1="640" y1="340" x2="380" y2="560"/>
+    <line x1="640" y1="340" x2="640" y2="560"/>
+    <line x1="640" y1="340" x2="900" y2="560"/>
+    <line x1="640" y1="340" x2="1140" y2="560"/>
+    <line x1="640" y1="340" x2="1400" y2="560"/>
+    <line x1="0" y1="365" x2="1280" y2="365"/>
+    <line x1="0" y1="400" x2="1280" y2="400"/>
+    <line x1="0" y1="448" x2="1280" y2="448"/>
+    <line x1="0" y1="508" x2="1280" y2="508"/>
+  </g>
+  <!-- Retro Controller Emblem -->
+  <g transform="translate(830,185)">
+    <rect x="0" y="25" width="260" height="120" rx="46" fill="#0d0a1f" stroke="#00f0ff" stroke-width="4" filter="url(#glowCyan)"/>
+    <rect x="14" y="39" width="232" height="92" rx="34" fill="none" stroke="#ff2a85" stroke-width="1.5" stroke-opacity="0.65"/>
+    <path d="M58 64v42M37 85h42" stroke="#00f0ff" stroke-width="10" stroke-linecap="square"/>
+    <rect x="108" y="92" width="20" height="7" rx="3" fill="#9d4edd"/>
+    <rect x="136" y="92" width="20" height="7" rx="3" fill="#9d4edd"/>
+    <circle cx="195" cy="70" r="10" fill="#ffe600"/>
+    <circle cx="218" cy="86" r="10" fill="#ff2a85"/>
+    <circle cx="195" cy="102" r="10" fill="#39ff14"/>
+    <circle cx="172" cy="86" r="10" fill="#00f0ff"/>
+  </g>
+  <!-- HUD Accent Frame -->
+  <path d="M38 42h120M38 42v90M1242 518h-120M1242 518v-90" stroke="#00f0ff" stroke-width="3" fill="none"/>
+  <text x="80" y="135" fill="#39ff14" font-family="monospace" font-size="18" letter-spacing="4">// PORTAL OFICIAL DE ROM HACKING PT-BR</text>
+  <text x="80" y="210" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="56" letter-spacing="2">THIAGO GAMES</text>
+  <text x="80" y="274" fill="#00f0ff" font-family="sans-serif" font-weight="900" font-size="54" letter-spacing="3" filter="url(#glowCyan)">TRADUÇÕES</text>
+  <text x="80" y="318" fill="#cbd5e1" font-family="monospace" font-size="19">PATCHES · RELEASES · DOCUMENTAÇÃO · VÍDEOS</text>
+</svg>

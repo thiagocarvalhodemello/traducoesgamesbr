@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="gGba" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061f1a"/><stop offset="100%" stop-color="#130a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#gGba)"/>
+  <rect x="44" y="42" width="712" height="366" rx="14" fill="none" stroke="#39ff14" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="530" y="125" width="180" height="125" rx="16" fill="#141030" stroke="#39ff14" stroke-width="3"/>
+  <rect x="562" y="146" width="116" height="82" rx="6" fill="#07131a" stroke="#00f0ff" stroke-width="2"/>
+  <text x="80" y="130" fill="#39ff14" font-family="monospace" font-size="18" letter-spacing="3">GAME BOY ADVANCE · PORTÁTIL</text>
+  <text x="80" y="205" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="44">ACTION RPG</text>
+  <text x="80" y="255" fill="#ffe600" font-family="sans-serif" font-weight="800" font-size="34">PATCH IPS / BPS PT-BR</text>
+  <text x="80" y="310" fill="#94a3b8" font-family="monospace" font-size="16">PROJETO EXEMPLO // CONECTE SEU REPO NO PAINEL ADM</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="gSnes" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11092b"/><stop offset="100%" stop-color="#071b2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#gSnes)"/>
+  <g stroke="#00f0ff" stroke-opacity="0.16"><path d="M0 320h800M0 360h800M0 400h800M200 320L50 450M400 320v130M600 320l150 130"/></g>
+  <rect x="44" y="42" width="712" height="366" rx="14" fill="none" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="620" cy="185" r="88" fill="#9d4edd" opacity="0.25"/>
+  <rect x="530" y="135" width="180" height="105" rx="16" fill="#0d0a1f" stroke="#ff2a85" stroke-width="3"/>
+  <circle cx="660" cy="168" r="11" fill="#ffe600"/><circle cx="684" cy="188" r="11" fill="#ff2a85"/>
+  <circle cx="660" cy="208" r="11" fill="#39ff14"/><circle cx="636" cy="188" r="11" fill="#00f0ff"/>
+  <path d="M575 168v40M555 188h40" stroke="#cbd5e1" stroke-width="8"/>
+  <text x="80" y="130" fill="#00f0ff" font-family="monospace" font-size="18" letter-spacing="3">SUPER NINTENDO · 16-BIT</text>
+  <text x="80" y="205" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="44">CHRONO / JRPG</text>
+  <text x="80" y="255" fill="#ffe600" font-family="sans-serif" font-weight="800" font-size="34">TRADUÇÃO PT-BR</text>
+  <text x="80" y="310" fill="#94a3b8" font-family="monospace" font-size="16">PROJETO EXEMPLO // CONECTE SEU REPO NO PAINEL ADM</text>
+</svg>

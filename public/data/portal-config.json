@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T13:00:00.000Z",
+  "settings": {
+    "siteName": "Thiago Games Traduções",
+    "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
+    "heroDescription": "Central oficial dos projetos de tradução e localização de games no GitHub. Patches revisados, código aberto, documentação completa e vídeos de demonstração.",
+    "githubUsername": "thiagocarvalhodemello",
+    "portalRepoOwner": "thiagocarvalhodemello",
+    "portalRepoName": "traducoesgamesbr",
+    "portalRepoBranch": "main",
+    "whatsappGroupName": "Grupo Retrogamer POA",
+    "whatsappRoleLabel": "ADM Grupo WhatsApp",
+    "whatsappInviteUrl": "",
+    "youtubeChannelUrl": ""
+  },
+  "carousel": [
+    {
+      "id": "slide-portal-oficial",
+      "title": "Thiago Games Traduções",
+      "subtitle": "Central de ROM Hacking, patches PT-BR, releases do GitHub e vídeos de gameplay em um só portal.",
+      "badge": "NOVIDADES DO PORTAL",
+      "imageUrl": "./images/slide-portal.svg",
+      "linkUrl": "#projetos",
+      "ctaLabel": "Ver Traduções",
+      "active": true,
+      "order": 0
+    },
+    {
+      "id": "slide-youtube-showcase",
+      "title": "Vídeos de Demonstração no YouTube",
+      "subtitle": "Cada projeto conta com página própria sincronizada com o GitHub e player de vídeo configurado pelo Painel ADM.",
+      "badge": "GAMEPLAY PT-BR",
+      "imageUrl": "./images/slide-youtube.svg",
+      "linkUrl": "#/projeto/exemplo-snes-ptbr",
+      "ctaLabel": "Ver Página Exemplo",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "slide-grupo-retrogamer-poa",
+      "title": "Grupo Retrogamer POA",
+      "subtitle": "Comunidade de retrogamers de Porto Alegre e região — consoles clássicos, mods, preservação e traduções.",
+      "badge": "ADM WHATSAPP",
+      "imageUrl": "./images/slide-retrogamer.svg",
+      "linkUrl": "#comunidade",
+      "ctaLabel": "Conhecer Comunidade",
+      "active": true,
+      "order": 2
+    }
+  ],
+  "projects": [
+    {
+      "id": "exemplo-snes-ptbr",
+      "repoOwner": "thiago-exemplo",
+      "repoName": "snes-jrpg-ptbr",
+      "displayName": "Exemplo: JRPG Clássico 16-Bit (SNES)",
+      "platform": "SNES",
+      "status": "100% Concluído",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "./images/cover-snes.svg",
+      "customSummary": "Projeto de exemplo demonstrando como suas traduções do GitHub aparecem no portal com README, releases e vídeo.",
+      "tags": ["SNES", "JRPG", "Patch BPS", "Exemplo"],
+      "featured": true,
+      "visible": true,
+      "order": 0,
+      "isDemo": true
+    },
+    {
+      "id": "exemplo-ps1-ptbr",
+      "repoOwner": "thiago-exemplo",
+      "repoName": "ps1-horror-ptbr",
+      "displayName": "Exemplo: Survival Horror 32-Bit (PS1)",
+      "platform": "PS1",
+      "status": "Em Progresso",
+      "progress": 72,
+      "youtubeUrl": "",
+      "coverImageUrl": "./images/cover-ps1.svg",
+      "customSummary": "Projeto de exemplo para consoles de 32-bit. Adicione seus repositórios reais pelo Painel ADM e remova os exemplos.",
+      "tags": ["PS1", "xdelta", "Menus & Diálogos", "Exemplo"],
+      "featured": true,
+      "visible": true,
+      "order": 1,
+      "isDemo": true
+    },
+    {
+      "id": "exemplo-gba-ptbr",
+      "repoOwner": "thiago-exemplo",
+      "repoName": "gba-action-ptbr",
+      "displayName": "Exemplo: Action RPG Portátil (GBA)",
+      "platform": "GBA",
+      "status": "Em Revisão",
+      "progress": 90,
+      "youtubeUrl": "",
+      "coverImageUrl": "./images/cover-gba.svg",
+      "customSummary": "Exemplo de projeto portátil com revisão textual e adaptação de fonte acentuada para Português Brasileiro.",
+      "tags": ["GBA", "IPS", "Fonte Acentuada", "Exemplo"],
+      "featured": false,
+      "visible": true,
+      "order": 2,
+      "isDemo": true
+    }
+  ]
+}
