@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T15:16:38.687Z",
+  "updatedAt": "2026-12-02T01:33:07.931Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -150,8 +150,8 @@
       "repoName": "me3-wiiu-ptbr",
       "displayName": "Mass Effect 3 Special Edition",
       "platform": "WiiU",
-      "status": "Em Revisão",
-      "progress": 100,
+      "status": "Em Progresso",
+      "progress": 50,
       "youtubeUrl": "",
       "coverImageUrl": "https://m.media-amazon.com/images/I/71N953koMdL._AC_AIweblab1392912,T4_FMavif_SF936.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
       "customSummary": "Tradução PT-BR (100%) de Mass Effect 3: Special Edition para Nintendo Wii U (Aroma / SDCafiine)",
