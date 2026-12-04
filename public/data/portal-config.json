@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T16:04:08.441Z",
+  "updatedAt": "2026-12-04T16:05:19.686Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -169,12 +169,14 @@
       "repoName": "super-robot-taisen-og-saga-endless-frontier-ptbr",
       "displayName": "Super Robot Taisen Og Saga Endless Frontier ",
       "platform": "Nintendo DS",
-      "status": "100% Concluído",
-      "progress": 100,
+      "status": "Em Revisão",
+      "progress": 90,
       "youtubeUrl": "",
       "coverImageUrl": "https://bdjogos.com.br/capas/11433-super-robot-taisen-og-saga-endless-frontier-nintendo-ds-capa-1.jpg?v=20250823174444",
       "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Super Robot Taisen OG Saga: Endless Frontier para Nintendo DS (versão USA).",
-      "tags": [],
+      "tags": [
+        "DS"
+      ],
       "featured": false,
       "visible": true,
       "order": 6,
