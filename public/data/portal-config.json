@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T02:47:44.265Z",
+  "updatedAt": "2026-12-05T03:04:04.701Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -199,6 +199,25 @@
       "featured": false,
       "visible": true,
       "order": 7,
+      "isDemo": false
+    },
+    {
+      "id": "shin-megami-tensei-persona-psp-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "shin-megami-tensei-persona-psp-ptbr",
+      "displayName": "Shin Megami Tensei Persona Psp",
+      "platform": "PSP",
+      "status": "100% Concluído",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://superretro.com.au/cdn/shop/files/shin-megami-tensei-persona-psp-22727-554734_600x.jpg?v=1720259339",
+      "customSummary": "Tradução em Português do Brasil (pt-BR) de Shin Megami Tensei: Persona para PSP (versão USA - ULUS10432).",
+      "tags": [
+        "PSP"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 8,
       "isDemo": false
     }
   ]
