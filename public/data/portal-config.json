@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T16:05:19.686Z",
+  "updatedAt": "2026-12-05T02:47:44.265Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -180,6 +180,25 @@
       "featured": false,
       "visible": true,
       "order": 6,
+      "isDemo": false
+    },
+    {
+      "id": "avalon-code-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "avalon-code-ptbr",
+      "displayName": "Avalon Code",
+      "platform": "Nintendo DS",
+      "status": "100% Concluído",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://www.bitjump.com/cdn/shop/files/5369328-avalon-code-nintendo-ds-front-cover.jpg?v=1777741084&width=640",
+      "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Avalon Code para Nintendo DS (versão USA).",
+      "tags": [
+        "DS"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 7,
       "isDemo": false
     }
   ]
