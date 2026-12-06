@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T03:04:04.701Z",
+  "updatedAt": "2026-12-06T17:49:45.664Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -150,7 +150,7 @@
       "repoName": "me3-wiiu-ptbr",
       "displayName": "Mass Effect 3 Special Edition",
       "platform": "WiiU",
-      "status": "Em Progresso",
+      "status": "Em Revisão",
       "progress": 50,
       "youtubeUrl": "",
       "coverImageUrl": "https://m.media-amazon.com/images/I/71N953koMdL._AC_AIweblab1392912,T4_FMavif_SF936.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -169,7 +169,7 @@
       "repoName": "super-robot-taisen-og-saga-endless-frontier-ptbr",
       "displayName": "Super Robot Taisen Og Saga Endless Frontier ",
       "platform": "Nintendo DS",
-      "status": "Em Revisão",
+      "status": "Beta Aberto",
       "progress": 90,
       "youtubeUrl": "",
       "coverImageUrl": "https://bdjogos.com.br/capas/11433-super-robot-taisen-og-saga-endless-frontier-nintendo-ds-capa-1.jpg?v=20250823174444",
@@ -188,7 +188,7 @@
       "repoName": "avalon-code-ptbr",
       "displayName": "Avalon Code",
       "platform": "Nintendo DS",
-      "status": "100% Concluído",
+      "status": "Beta Aberto",
       "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "https://www.bitjump.com/cdn/shop/files/5369328-avalon-code-nintendo-ds-front-cover.jpg?v=1777741084&width=640",
@@ -207,7 +207,7 @@
       "repoName": "shin-megami-tensei-persona-psp-ptbr",
       "displayName": "Shin Megami Tensei Persona Psp",
       "platform": "PSP",
-      "status": "100% Concluído",
+      "status": "Beta Aberto",
       "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "https://superretro.com.au/cdn/shop/files/shin-megami-tensei-persona-psp-22727-554734_600x.jpg?v=1720259339",
@@ -218,6 +218,25 @@
       "featured": false,
       "visible": true,
       "order": 8,
+      "isDemo": false
+    },
+    {
+      "id": "sands-of-destruction-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "sands-of-destruction-ptbr",
+      "displayName": "Sands Of Destruction",
+      "platform": "Nintendo DS",
+      "status": "Beta Aberto",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
+      "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Sands of Destruction para Nintendo DS (versão USA).",
+      "tags": [
+        "DS"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 9,
       "isDemo": false
     }
   ]
