@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T17:49:45.664Z",
+  "updatedAt": "2026-12-06T17:51:53.269Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -48,6 +48,17 @@
       "ctaLabel": "Conhecer Comunidade",
       "active": true,
       "order": 2
+    },
+    {
+      "id": "slide-1796579434939",
+      "title": "Nova Novidade do Portal",
+      "subtitle": "Descreva aqui o lançamento da nova tradução ou atualização.",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
+      "linkUrl": "#/projeto/sands-of-destruction-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 3
     }
   ],
   "projects": [
