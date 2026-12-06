@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T17:51:53.269Z",
+  "updatedAt": "2026-12-06T20:05:21.653Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -17,6 +17,28 @@
   },
   "carousel": [
     {
+      "id": "slide-1796579434939",
+      "title": "Nova Novidade do Portal",
+      "subtitle": "Descreva aqui o lançamento da nova tradução ou atualização.",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
+      "linkUrl": "#/projeto/sands-of-destruction-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 0
+    },
+    {
+      "id": "slide-1796587336392",
+      "title": "Nova Novidade do Portal",
+      "subtitle": "v1.6 (Atual):\nCorreção das opções \"N\" → \"Não\" no EBOOT.BIN/BOOT.BIN (menus de escolha [0] e [4], além da resposta de conversa com demônio em 0x2ACCD0).\nCorreção de 89 espaços gravados como 0x0000 (terminador nulo no renderizador 0x1EA00) para 0x8140 em 57 opções de 30 menus da tabela de escolhas (0x2C05CC), resolvendo o truncamento de textos como Voto: Mark / Voto: Brown.\nTradução da opção restante \"No, I don't.\" → \"Não tenho.\" no menu de escolha [2].",
+      "badge": "Nova Atualização",
+      "imageUrl": "https://superretro.com.au/cdn/shop/files/shin-megami-tensei-persona-psp-22727-554734_600x.jpg?v=1720259339",
+      "linkUrl": "#/projeto/shin-megami-tensei-persona-psp-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 1
+    },
+    {
       "id": "slide-portal-oficial",
       "title": "Thiago Games Traduções",
       "subtitle": "Central de ROM Hacking, patches PT-BR, releases do GitHub e vídeos de gameplay em um só portal.",
@@ -25,7 +47,7 @@
       "linkUrl": "#projetos",
       "ctaLabel": "Ver Traduções",
       "active": true,
-      "order": 0
+      "order": 2
     },
     {
       "id": "slide-youtube-showcase",
@@ -36,7 +58,7 @@
       "linkUrl": "https://www.youtube.com/live/KjVfBwJ-6ug?si=BN9dYOXTizVH2P0S",
       "ctaLabel": "Assistir video",
       "active": true,
-      "order": 1
+      "order": 3
     },
     {
       "id": "slide-grupo-retrogamer-poa",
@@ -47,18 +69,7 @@
       "linkUrl": "#comunidade",
       "ctaLabel": "Conhecer Comunidade",
       "active": true,
-      "order": 2
-    },
-    {
-      "id": "slide-1796579434939",
-      "title": "Nova Novidade do Portal",
-      "subtitle": "Descreva aqui o lançamento da nova tradução ou atualização.",
-      "badge": "LANÇAMENTO",
-      "imageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
-      "linkUrl": "#/projeto/sands-of-destruction-ptbr",
-      "ctaLabel": "Conferir Agora",
-      "active": true,
-      "order": 3
+      "order": 4
     }
   ],
   "projects": [
