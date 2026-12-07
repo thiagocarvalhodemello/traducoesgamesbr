@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T20:10:42.446Z",
+  "updatedAt": "2026-12-07T23:42:55.737Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -259,6 +259,25 @@
       "featured": false,
       "visible": true,
       "order": 9,
+      "isDemo": false
+    },
+    {
+      "id": "mugen-no-frontier-exceed-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "mugen-no-frontier-exceed-ptbr",
+      "displayName": "Mugen No Frontier Exceed",
+      "platform": "Nintendo DS",
+      "status": "Em Revisão",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://upload.wikimedia.org/wikipedia/pt/0/06/SRT_OG_Saga_Endless_Frontier_Exceed_capa.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
+      "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Mugen no Frontier EXCEED: Super Robot Taisen OG Saga para Nintendo DS (versão Japan).",
+      "tags": [
+        "DS"
+      ],
+      "featured": false,
+      "visible": true,
+      "order": 10,
       "isDemo": false
     }
   ]
