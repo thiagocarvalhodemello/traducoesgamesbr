@@ -10,6 +10,7 @@ import {
   ClipboardList,
   ListOrdered,
   FileText,
+  Wrench,
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { WhatsAppWarningModal } from './WhatsAppWarningModal';
@@ -57,6 +58,13 @@ export const Footer: React.FC = () => {
                 >
                   <ListOrdered className="h-3.5 w-3.5" />
                   Fila de Pedidos
+                </Link>
+                <Link
+                  to="/patcher"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#ff2a85]/45 bg-[#ff2a85]/10 px-2.5 py-1.5 font-mono-code text-xs text-[#ff8dc0] transition hover:bg-[#ff2a85]/20"
+                >
+                  <Wrench className="h-3.5 w-3.5" />
+                  Aplicar Patch
                 </Link>
                 <Link
                   to="/termos"

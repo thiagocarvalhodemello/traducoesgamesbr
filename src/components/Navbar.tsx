@@ -9,6 +9,7 @@ import {
   RotateCcw,
   ClipboardList,
   ListOrdered,
+  Wrench,
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 
@@ -116,6 +117,17 @@ export const Navbar: React.FC = () => {
             Fila de Pedidos
           </Link>
           <Link
+            to="/patcher"
+            className={`inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-wider uppercase transition ${
+              location.pathname === '/patcher'
+                ? 'text-[#00f0ff] neon-text-cyan'
+                : 'text-slate-300 hover:text-[#00f0ff]'
+            }`}
+          >
+            <Wrench className="h-3.5 w-3.5" />
+            Aplicar Patch
+          </Link>
+          <Link
             to="/fazer-pedido"
             className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-bold tracking-wider uppercase transition ${
               location.pathname === '/fazer-pedido'
@@ -172,6 +184,14 @@ export const Navbar: React.FC = () => {
             >
               <ListOrdered className="h-4 w-4 text-[#00f0ff]" />
               Fila de Pedidos
+            </Link>
+            <Link
+              to="/patcher"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-2 rounded-md px-3 py-2 font-display text-xs font-semibold tracking-wider text-slate-200 uppercase hover:bg-[#00f0ff]/10 hover:text-[#00f0ff]"
+            >
+              <Wrench className="h-4 w-4 text-[#00f0ff]" />
+              Aplicar Patch
             </Link>
             <Link
               to="/fazer-pedido"

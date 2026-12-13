@@ -1191,6 +1191,40 @@ export const AdminPage: React.FC = () => {
                       className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-sm text-white outline-none focus:border-[#00f0ff]"
                     />
                   </div>
+
+                  <div>
+                    <label className="mb-1 block font-mono-code text-xs text-slate-300">
+                      Patch Padrão no Repo (opcional)
+                    </label>
+                    <input
+                      type="text"
+                      value={editingProject.patchFilePath ?? ''}
+                      onChange={(e) =>
+                        updateProjectField(editingProject.id, {
+                          patchFilePath: e.target.value,
+                        })
+                      }
+                      placeholder="Ex.: MeuJogo_PTBR.bps"
+                      className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 font-mono-code text-xs text-white outline-none focus:border-[#00f0ff]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block font-mono-code text-xs text-slate-300">
+                      Nome do Arquivo Traduzido (opcional)
+                    </label>
+                    <input
+                      type="text"
+                      value={editingProject.patchOutputName ?? ''}
+                      onChange={(e) =>
+                        updateProjectField(editingProject.id, {
+                          patchOutputName: e.target.value,
+                        })
+                      }
+                      placeholder="Ex.: MeuJogo_PT-BR"
+                      className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 font-mono-code text-xs text-white outline-none focus:border-[#00f0ff]"
+                    />
+                  </div>
                 </div>
 
                 {/* Live YouTube Preview inside Editor */}

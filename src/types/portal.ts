@@ -82,6 +82,20 @@ export interface ProjectEntry {
   visible: boolean;
   order: number;
   isDemo?: boolean;
+  patchFilePath?: string;
+  patchOutputName?: string;
+}
+
+export type PatchFormat = 'bps' | 'ips' | 'ups' | 'xdelta';
+
+export interface RepoPatchFile {
+  name: string;
+  path: string;
+  size: number;
+  format: PatchFormat;
+  source: 'repo' | 'release';
+  downloadUrl: string;
+  releaseTag?: string;
 }
 
 export interface PortalConfig {

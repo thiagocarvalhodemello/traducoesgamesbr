@@ -3,7 +3,9 @@ import type {
   GitHubRelease,
   GitHubRepoData,
   GitHubUser,
+  PatchFormat,
   PortalConfig,
+  RepoPatchFile,
 } from '../types/portal';
 
 const GITHUB_API = 'https://api.github.com';
@@ -320,4 +322,136 @@ export async function commitPortalConfig(
     commitSha: result.commit.sha,
     commitUrl: result.commit.html_url,
   };
+}
+
+function detectPatchExtension(fileName: string): PatchFormat | null {
+  const lower = fileName.toLowerCase();
+  if (lower.endsWith('.bps')) return 'bps';
+  if (lower.endsWith('.ips')) return 'ips';
+  if (lower.endsWith('.ups')) return 'ups';
+  if (
+    lower.endsWith('.xdelta') ||
+    lower.endsWith('.xdelta3') ||
+    lower.endsWith('.vcdiff')
+  ) {
+    return 'xdelta';
+  }
+  return null;
+}
+
+function encodeRepoPath(path: string): string {
+  return path
+    .split('/')
+    .map((segment) => encodeURIComponent(segment))
+    .join('/');
+}
+
+interface GitTreeResponse {
+  tree: Array<{
+    path: string;
+    type: string;
+    size?: number;
+  }>;
+}
+
+/**
+ * Descobre arquivos de patch (.bps, .xdelta, .ips, .ups) diretamente na árvore
+ * do repositório (via raw.githubusercontent.com) e também nas Releases.
+ */
+export async function fetchRepoPatchFiles(
+  owner: string,
+  repo: string,
+  token?: string,
+): Promise<{ defaultBranch: string; patches: RepoPatchFile[] }> {
+  const repoDetails = await fetchRepoDetails(owner, repo, token);
+  const defaultBranch = repoDetails.default_branch || 'main';
+
+  const [treeRes, releases] = await Promise.all([
+    fetchGitHubJson<GitTreeResponse>(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`,
+      token,
+    ).catch(() => ({ tree: [] })),
+    fetchRepoReleases(owner, repo, token).catch(() => []),
+  ]);
+
+  const patches: RepoPatchFile[] = [];
+  const seenNames = new Set<string>();
+
+  for (const item of treeRes.tree) {
+    if (item.type !== 'blob') continue;
+    const format = detectPatchExtension(item.path);
+    if (!format) continue;
+
+    const name = item.path.split('/').pop() || item.path;
+    seenNames.add(name.toLowerCase());
+    patches.push({
+      name,
+      path: item.path,
+      size: item.size ?? 0,
+      format,
+      source: 'repo',
+      downloadUrl: `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(defaultBranch)}/${encodeRepoPath(item.path)}`,
+    });
+  }
+
+  for (const rel of releases) {
+    for (const asset of rel.assets) {
+      const format = detectPatchExtension(asset.name);
+      if (!format) continue;
+      if (seenNames.has(asset.name.toLowerCase())) continue;
+
+      seenNames.add(asset.name.toLowerCase());
+      patches.push({
+        name: asset.name,
+        path: asset.name,
+        size: asset.size,
+        format,
+        source: 'release',
+        downloadUrl: asset.browser_download_url,
+        releaseTag: rel.tag_name,
+      });
+    }
+  }
+
+  return { defaultBranch, patches };
+}
+
+export async function downloadBinaryWithProgress(
+  url: string,
+  onProgress?: (loaded: number, total: number) => void,
+): Promise<Uint8Array> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Falha ao baixar arquivo de patch (HTTP ${response.status}).`);
+  }
+
+  const total = Number(response.headers.get('content-length') || 0);
+  if (!response.body) {
+    const buffer = await response.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    onProgress?.(bytes.length, bytes.length);
+    return bytes;
+  }
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let loaded = 0;
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      loaded += value.length;
+      onProgress?.(loaded, total);
+    }
+  }
+
+  const combined = new Uint8Array(loaded);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return combined;
 }

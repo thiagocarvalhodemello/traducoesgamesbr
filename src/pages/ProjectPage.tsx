@@ -15,6 +15,7 @@ import {
   Scale,
   Settings,
   Star,
+  Wrench,
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import type { GitHubCommit, GitHubRelease, GitHubRepoData } from '../types/portal';
@@ -177,7 +178,16 @@ export const ProjectPage: React.FC = () => {
           Voltar ao Catálogo
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {!project.isDemo && (
+            <Link
+              to={`/patcher?projeto=${project.id}`}
+              className="neon-btn-pink inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-display text-xs font-bold uppercase"
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              Aplicar Patch no Navegador
+            </Link>
+          )}
           {adminSession && (
             <Link
               to="/admin"
