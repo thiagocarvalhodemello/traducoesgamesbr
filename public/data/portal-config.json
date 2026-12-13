@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T20:38:28.275Z",
+  "updatedAt": "2026-12-13T20:41:46.323Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -70,6 +70,17 @@
       "ctaLabel": "Conhecer Comunidade",
       "active": true,
       "order": 4
+    },
+    {
+      "id": "slide-1797194468290",
+      "title": "Shin Megami Tensei Devil Survivor",
+      "subtitle": "Descreva aqui o lançamento da nova tradução ou atualização.",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/pt/c/c1/Shin_Megami_Tensei_Devil_Survivor_-_Arte_da_Capa_-_Am%C3%A9rica_do_Norte.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20130602171032",
+      "linkUrl": "#/projeto/shin-megami-tensei-devil-survivor-nds-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 5
     }
   ],
   "projects": [
