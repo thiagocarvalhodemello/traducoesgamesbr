@@ -17,13 +17,15 @@ import { usePortal } from '../context/PortalContext';
 import { NewsCarousel } from '../components/NewsCarousel';
 import { ProjectCard } from '../components/ProjectCard';
 import { WhatsAppWarningModal } from '../components/WhatsAppWarningModal';
+import { YouTubeChannelsModal } from '../components/YouTubeChannelsModal';
 
 export const HomePage: React.FC = () => {
-  const { config, loading } = usePortal();
+  const { config, whatsappGroups, youtubeChannels, loading } = usePortal();
   const [search, setSearch] = useState('');
   const [platformFilter, setPlatformFilter] = useState('Todas');
   const [statusFilter, setStatusFilter] = useState('Todos');
   const [waModalOpen, setWaModalOpen] = useState(false);
+  const [ytModalOpen, setYtModalOpen] = useState(false);
 
   const visibleProjects = useMemo(() => {
     return [...config.projects]
@@ -86,7 +88,8 @@ export const HomePage: React.FC = () => {
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#39ff14]/50 bg-[#39ff14]/10 px-3.5 py-1.5 shadow-[0_0_20px_rgba(57,255,20,0.18)]">
                 <MessageCircle className="h-4 w-4 text-[#39ff14]" />
                 <span className="font-mono-code text-xs font-semibold tracking-wider text-[#39ff14] uppercase">
-                  {config.settings.whatsappRoleLabel}: {config.settings.whatsappGroupName}
+                  {config.settings.whatsappRoleLabel}:{' '}
+                  {whatsappGroups.map((g) => g.name).join(' • ')}
                 </span>
               </div>
 
@@ -128,27 +131,18 @@ export const HomePage: React.FC = () => {
                   Fila de Pedidos
                 </Link>
 
-                {config.settings.whatsappInviteUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => setWaModalOpen(true)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#39ff14]/60 bg-[#39ff14]/12 px-5 py-3 font-display text-xs font-bold tracking-wider text-[#39ff14] uppercase transition hover:bg-[#39ff14]/25 hover:text-white sm:text-sm"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Entrar no grupo
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      document.getElementById('comunidade')?.scrollIntoView({ behavior: 'smooth' })
-                    }
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#39ff14]/50 bg-[#39ff14]/10 px-5 py-3 font-display text-xs font-bold tracking-wider text-[#39ff14] uppercase transition hover:bg-[#39ff14]/20 sm:text-sm"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    {config.settings.whatsappGroupName}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('rodape-grupos')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#39ff14]/60 bg-[#39ff14]/12 px-5 py-3 font-display text-xs font-bold tracking-wider text-[#39ff14] uppercase transition hover:bg-[#39ff14]/25 hover:text-white sm:text-sm"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Entrar no grupo
+                </button>
 
                 {config.settings.githubUsername && (
                   <a
@@ -304,7 +298,7 @@ export const HomePage: React.FC = () => {
         )}
       </section>
 
-      {/* Seção Comunidade Retrogamer POA */}
+      {/* Seção Comunidade Retrogamer */}
       <section id="comunidade" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="relative overflow-hidden rounded-2xl border border-[#39ff14]/45 bg-gradient-to-br from-[#061c14] via-[#0d0a1f] to-[#1f0824] p-7 shadow-[0_0_45px_rgba(57,255,20,0.12)] sm:p-10">
           <div className="cyber-grid-bg pointer-events-none absolute inset-0 opacity-30" />
@@ -315,17 +309,17 @@ export const HomePage: React.FC = () => {
                 {config.settings.whatsappRoleLabel}
               </div>
               <h2 className="font-display text-2xl font-black tracking-wide text-white sm:text-3xl">
-                {config.settings.whatsappGroupName}
+                {whatsappGroups.map((g) => g.name).join(' & ')}
               </h2>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                Espaço oficial da galera que respira videogame clássico em Porto Alegre e em todo o Brasil.
-                Troca de ideias sobre consoles retrô, CRT, flashcarts, testes de patches PT-BR e novidades dos projetos do{' '}
+                Espaço oficial da galera que respira videogame clássico em Porto Alegre, no Rio Grande do Sul e em todo o Brasil.
+                Troca de ideias sobre consoles retrô, colecionismo, CRT, flashcarts e emuladores com a comunidade do{' '}
                 <span className="font-semibold text-[#00f0ff]">{config.settings.siteName}</span>.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
-              {config.settings.whatsappInviteUrl ? (
+              {whatsappGroups.some((g) => g.inviteUrl.trim()) ? (
                 <button
                   type="button"
                   onClick={() => setWaModalOpen(true)}
@@ -340,20 +334,31 @@ export const HomePage: React.FC = () => {
                   className="inline-flex items-center gap-2 rounded-xl border border-[#39ff14]/60 bg-[#39ff14]/15 px-5 py-3 font-display text-xs font-bold tracking-wider text-[#39ff14] uppercase transition hover:bg-[#39ff14]/25 hover:text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Configurar Link no Painel ADM
+                  Configurar Links no Painel ADM
                 </Link>
               )}
 
-              {config.settings.youtubeChannelUrl && (
+              {youtubeChannels.length === 1 && (
                 <a
-                  href={config.settings.youtubeChannelUrl}
+                  href={youtubeChannels[0].url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="neon-btn-pink inline-flex items-center gap-2 rounded-xl px-5 py-3 font-display text-xs font-bold tracking-wider uppercase"
                 >
                   <Youtube className="h-4 w-4" />
-                  Canal YouTube
+                  {youtubeChannels[0].name || 'Canal YouTube'}
                 </a>
+              )}
+
+              {youtubeChannels.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setYtModalOpen(true)}
+                  className="neon-btn-pink inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-3 font-display text-xs font-bold tracking-wider uppercase"
+                >
+                  <Youtube className="h-4 w-4" />
+                  Canais YouTube ({youtubeChannels.length})
+                </button>
               )}
             </div>
           </div>
@@ -362,9 +367,14 @@ export const HomePage: React.FC = () => {
 
       <WhatsAppWarningModal
         open={waModalOpen}
-        inviteUrl={config.settings.whatsappInviteUrl}
-        groupName={config.settings.whatsappGroupName}
+        groups={whatsappGroups}
         onClose={() => setWaModalOpen(false)}
+      />
+
+      <YouTubeChannelsModal
+        open={ytModalOpen}
+        channels={youtubeChannels}
+        onClose={() => setYtModalOpen(false)}
       />
     </main>
   );

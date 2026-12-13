@@ -36,6 +36,8 @@ import type {
   PortalConfig,
   ProjectEntry,
   TranslationStatus,
+  WhatsAppGroupEntry,
+  YouTubeChannelEntry,
 } from '../types/portal';
 import {
   commitPortalConfig,
@@ -739,7 +741,7 @@ export const AdminPage: React.FC = () => {
             { id: 'carousel' as const, label: 'Carrossel de Novidades', icon: ImageIcon },
             { id: 'requests' as const, label: 'Fila de Pedidos', icon: ListOrdered },
             { id: 'pix' as const, label: 'Pix & Banco', icon: QrCode },
-            { id: 'settings' as const, label: 'Portal & Retrogamer POA', icon: Settings },
+            { id: 'settings' as const, label: 'Portal, Grupos & Canais', icon: Settings },
             { id: 'publish' as const, label: 'Backup & Exportação', icon: Download },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -1534,11 +1536,69 @@ export const AdminPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: CONFIGURAÇÕES DO PORTAL & WHATSAPP */}
-      {activeTab === 'settings' && (
+      {/* TAB 3: CONFIGURAÇÕES DO PORTAL, GRUPOS & CANAIS */}
+      {activeTab === 'settings' && (() => {
+        const draftGroups: WhatsAppGroupEntry[] =
+          Array.isArray(draft.settings.whatsappGroups) &&
+          draft.settings.whatsappGroups.length > 0
+            ? draft.settings.whatsappGroups
+            : [
+                {
+                  id: 'retrogamer-poa',
+                  name: draft.settings.whatsappGroupName || 'Grupo Retrogamer POA',
+                  roleLabel: draft.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
+                  description:
+                    'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
+                  inviteUrl: draft.settings.whatsappInviteUrl || '',
+                },
+              ];
+
+        const draftChannels: YouTubeChannelEntry[] =
+          Array.isArray(draft.settings.youtubeChannels) &&
+          draft.settings.youtubeChannels.length > 0
+            ? draft.settings.youtubeChannels
+            : draft.settings.youtubeChannelUrl?.trim()
+              ? [
+                  {
+                    id: 'yt-principal',
+                    name: 'Canal YouTube',
+                    description: '',
+                    url: draft.settings.youtubeChannelUrl,
+                  },
+                ]
+              : [];
+
+        const commitGroups = (nextGroups: WhatsAppGroupEntry[]) => {
+          const primary = nextGroups[0];
+          updateDraft((prev) => ({
+            ...prev,
+            settings: {
+              ...prev.settings,
+              whatsappGroups: nextGroups,
+              whatsappGroupName: primary?.name ?? prev.settings.whatsappGroupName,
+              whatsappRoleLabel:
+                primary?.roleLabel || prev.settings.whatsappRoleLabel,
+              whatsappInviteUrl: primary?.inviteUrl ?? '',
+            },
+          }));
+        };
+
+        const commitChannels = (nextChannels: YouTubeChannelEntry[]) => {
+          const primary = nextChannels[0];
+          updateDraft((prev) => ({
+            ...prev,
+            settings: {
+              ...prev.settings,
+              youtubeChannels: nextChannels,
+              youtubeChannelUrl: primary?.url ?? '',
+            },
+          }));
+        };
+
+        return (
         <div className="cyber-panel mt-6 rounded-2xl p-6 sm:p-8">
           <h2 className="font-display text-lg font-bold text-white">
-            Identidade do Portal & Grupo Retrogamer POA
+            Identidade do Portal, Grupos WhatsApp & Canais YouTube
           </h2>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -1614,95 +1674,334 @@ export const AdminPage: React.FC = () => {
               />
             </div>
 
+            {/* Múltiplos Grupos WhatsApp */}
             <div className="rounded-xl border border-[#39ff14]/35 bg-[#39ff14]/5 p-4 sm:col-span-2">
-              <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#39ff14]">
-                <MessageCircle className="h-4 w-4" />
-                Menção ADM Grupo WhatsApp
-              </h3>
-              <div className="mt-3 grid gap-4 sm:grid-cols-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label className="mb-1 block font-mono-code text-xs text-slate-300">
-                    Cargo / Rótulo
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.settings.whatsappRoleLabel}
-                    onChange={(e) =>
-                      updateDraft((prev) => ({
-                        ...prev,
-                        settings: {
-                          ...prev.settings,
-                          whatsappRoleLabel: e.target.value,
-                        },
-                      }))
-                    }
-                    className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-sm text-white outline-none focus:border-[#39ff14]"
-                  />
+                  <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#39ff14]">
+                    <MessageCircle className="h-4 w-4" />
+                    Grupos de WhatsApp ({draftGroups.length})
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    Os grupos cadastrados aparecem no rodapé e no seletor de entrada ao clicar em "Entrar no grupo".
+                  </p>
                 </div>
-                <div>
-                  <label className="mb-1 block font-mono-code text-xs text-slate-300">
-                    Nome do Grupo
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.settings.whatsappGroupName}
-                    onChange={(e) =>
-                      updateDraft((prev) => ({
-                        ...prev,
-                        settings: {
-                          ...prev.settings,
-                          whatsappGroupName: e.target.value,
-                        },
-                      }))
-                    }
-                    className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-sm text-white outline-none focus:border-[#39ff14]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-mono-code text-xs text-slate-300">
-                    Link de Convite WhatsApp (opcional)
-                  </label>
-                  <input
-                    type="url"
-                    value={draft.settings.whatsappInviteUrl}
-                    onChange={(e) =>
-                      updateDraft((prev) => ({
-                        ...prev,
-                        settings: {
-                          ...prev.settings,
-                          whatsappInviteUrl: e.target.value,
-                        },
-                      }))
-                    }
-                    placeholder="https://chat.whatsapp.com/..."
-                    className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-sm text-white outline-none focus:border-[#39ff14]"
-                  />
-                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    commitGroups([
+                      ...draftGroups,
+                      {
+                        id: `grupo-${Date.now()}`,
+                        name: 'Novo Grupo WhatsApp',
+                        roleLabel: draft.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
+                        description:
+                          'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
+                        inviteUrl: '',
+                      },
+                    ])
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#39ff14]/60 bg-[#39ff14]/15 px-3 py-1.5 font-display text-xs font-bold text-[#39ff14] uppercase hover:bg-[#39ff14]/25 hover:text-white"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Adicionar Grupo
+                </button>
+              </div>
+
+              <div className="mt-3">
+                <label className="mb-1 block font-mono-code text-xs text-slate-300">
+                  Rótulo de Cargo Geral
+                </label>
+                <input
+                  type="text"
+                  value={draft.settings.whatsappRoleLabel}
+                  onChange={(e) =>
+                    updateDraft((prev) => ({
+                      ...prev,
+                      settings: {
+                        ...prev.settings,
+                        whatsappRoleLabel: e.target.value,
+                      },
+                    }))
+                  }
+                  className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-sm text-white outline-none focus:border-[#39ff14] sm:max-w-xs"
+                />
+              </div>
+
+              <div className="mt-4 space-y-3">
+                {draftGroups.map((group, gIdx) => (
+                  <div
+                    key={group.id}
+                    className="rounded-xl border border-[#39ff14]/25 bg-[#07060f]/90 p-3.5"
+                  >
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                          Nome do Grupo
+                        </label>
+                        <input
+                          type="text"
+                          value={group.name}
+                          onChange={(e) =>
+                            commitGroups(
+                              draftGroups.map((item) =>
+                                item.id === group.id
+                                  ? { ...item, name: e.target.value }
+                                  : item,
+                              ),
+                            )
+                          }
+                          className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                          Link de Convite WhatsApp
+                        </label>
+                        <input
+                          type="url"
+                          value={group.inviteUrl}
+                          onChange={(e) =>
+                            commitGroups(
+                              draftGroups.map((item) =>
+                                item.id === group.id
+                                  ? { ...item, inviteUrl: e.target.value }
+                                  : item,
+                              ),
+                            )
+                          }
+                          placeholder="https://chat.whatsapp.com/..."
+                          className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                          Informações / Descrição do Grupo
+                        </label>
+                        <input
+                          type="text"
+                          value={group.description ?? ''}
+                          onChange={(e) =>
+                            commitGroups(
+                              draftGroups.map((item) =>
+                                item.id === group.id
+                                  ? { ...item, description: e.target.value }
+                                  : item,
+                              ),
+                            )
+                          }
+                          placeholder="Descrição exibida no rodapé e ao escolher o grupo"
+                          className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-2.5 flex justify-end gap-1.5">
+                      <button
+                        type="button"
+                        disabled={gIdx === 0}
+                        onClick={() => {
+                          const next = [...draftGroups];
+                          [next[gIdx - 1], next[gIdx]] = [next[gIdx], next[gIdx - 1]];
+                          commitGroups(next);
+                        }}
+                        className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                        title="Subir"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={gIdx === draftGroups.length - 1}
+                        onClick={() => {
+                          const next = [...draftGroups];
+                          [next[gIdx], next[gIdx + 1]] = [next[gIdx + 1], next[gIdx]];
+                          commitGroups(next);
+                        }}
+                        className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                        title="Descer"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      {draftGroups.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            commitGroups(
+                              draftGroups.filter((item) => item.id !== group.id),
+                            )
+                          }
+                          className="cursor-pointer rounded border border-[#ff2a85]/40 p-1 text-[#ff2a85] hover:bg-[#ff2a85]/20"
+                          title="Remover grupo"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div>
-              <label className="mb-1 block font-mono-code text-xs text-slate-300">
-                Canal do YouTube (opcional)
-              </label>
-              <input
-                type="url"
-                value={draft.settings.youtubeChannelUrl}
-                onChange={(e) =>
-                  updateDraft((prev) => ({
-                    ...prev,
-                    settings: {
-                      ...prev.settings,
-                      youtubeChannelUrl: e.target.value,
-                    },
-                  }))
-                }
-                placeholder="https://www.youtube.com/@..."
-                className="w-full rounded-lg border border-slate-700 bg-[#07060f] px-3 py-2 text-sm text-white outline-none focus:border-[#ff2a85]"
-              />
+            {/* Múltiplos Canais YouTube */}
+            <div className="rounded-xl border border-[#ff2a85]/35 bg-[#ff2a85]/5 p-4 sm:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#ff8dc0]">
+                    <Youtube className="h-4 w-4 text-[#ff2a85]" />
+                    Canais do YouTube ({draftChannels.length})
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    Adicione um ou mais canais. Quando houver mais de um canal, o visitante escolhe qual canal abrir.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    commitChannels([
+                      ...draftChannels,
+                      {
+                        id: `yt-${Date.now()}`,
+                        name: `Canal YouTube ${draftChannels.length + 1}`,
+                        description: '',
+                        url: '',
+                      },
+                    ])
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#ff2a85]/60 bg-[#ff2a85]/15 px-3 py-1.5 font-display text-xs font-bold text-[#ff8dc0] uppercase hover:bg-[#ff2a85]/25 hover:text-white"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Adicionar Canal
+                </button>
+              </div>
+
+              {draftChannels.length === 0 ? (
+                <p className="mt-3 text-xs text-slate-400">
+                  Nenhum canal do YouTube cadastrado ainda. Clique em "Adicionar Canal".
+                </p>
+              ) : (
+                <div className="mt-4 space-y-3">
+                  {draftChannels.map((channel, cIdx) => (
+                    <div
+                      key={channel.id}
+                      className="rounded-xl border border-[#ff2a85]/25 bg-[#07060f]/90 p-3.5"
+                    >
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                            Nome do Canal
+                          </label>
+                          <input
+                            type="text"
+                            value={channel.name}
+                            onChange={(e) =>
+                              commitChannels(
+                                draftChannels.map((item) =>
+                                  item.id === channel.id
+                                    ? { ...item, name: e.target.value }
+                                    : item,
+                                ),
+                              )
+                            }
+                            placeholder="Ex.: Thiago Oak Games"
+                            className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                            URL do Canal
+                          </label>
+                          <input
+                            type="url"
+                            value={channel.url}
+                            onChange={(e) =>
+                              commitChannels(
+                                draftChannels.map((item) =>
+                                  item.id === channel.id
+                                    ? { ...item, url: e.target.value }
+                                    : item,
+                                ),
+                              )
+                            }
+                            placeholder="https://www.youtube.com/@..."
+                            className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
+                          />
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                            Descrição do Canal (opcional)
+                          </label>
+                          <input
+                            type="text"
+                            value={channel.description ?? ''}
+                            onChange={(e) =>
+                              commitChannels(
+                                draftChannels.map((item) =>
+                                  item.id === channel.id
+                                    ? { ...item, description: e.target.value }
+                                    : item,
+                                ),
+                              )
+                            }
+                            placeholder="Ex.: Gameplays, testes e traduções PT-BR"
+                            className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-2.5 flex justify-end gap-1.5">
+                        <button
+                          type="button"
+                          disabled={cIdx === 0}
+                          onClick={() => {
+                            const next = [...draftChannels];
+                            [next[cIdx - 1], next[cIdx]] = [
+                              next[cIdx],
+                              next[cIdx - 1],
+                            ];
+                            commitChannels(next);
+                          }}
+                          className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                          title="Subir"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={cIdx === draftChannels.length - 1}
+                          onClick={() => {
+                            const next = [...draftChannels];
+                            [next[cIdx], next[cIdx + 1]] = [
+                              next[cIdx + 1],
+                              next[cIdx],
+                            ];
+                            commitChannels(next);
+                          }}
+                          className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                          title="Descer"
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            commitChannels(
+                              draftChannels.filter((item) => item.id !== channel.id),
+                            )
+                          }
+                          className="cursor-pointer rounded border border-[#ff2a85]/40 p-1 text-[#ff2a85] hover:bg-[#ff2a85]/20"
+                          title="Remover canal"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:col-span-2">
               <div>
                 <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
                   Owner do Portal
@@ -1763,7 +2062,8 @@ export const AdminPage: React.FC = () => {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* TAB 4: BACKUP & EXPORTAÇÃO */}
       {activeTab === 'publish' && (

@@ -11,6 +11,21 @@ export interface SupabaseSettings {
   anonKey: string;
 }
 
+export interface WhatsAppGroupEntry {
+  id: string;
+  name: string;
+  roleLabel?: string;
+  description?: string;
+  inviteUrl: string;
+}
+
+export interface YouTubeChannelEntry {
+  id: string;
+  name: string;
+  description?: string;
+  url: string;
+}
+
 export interface PortalSettings {
   siteName: string;
   tagline: string;
@@ -22,7 +37,9 @@ export interface PortalSettings {
   whatsappGroupName: string;
   whatsappRoleLabel: string;
   whatsappInviteUrl: string;
+  whatsappGroups?: WhatsAppGroupEntry[];
   youtubeChannelUrl: string;
+  youtubeChannels?: YouTubeChannelEntry[];
   carouselIntervalSeconds?: number;
   pix?: PixSettings;
   supabase?: SupabaseSettings;

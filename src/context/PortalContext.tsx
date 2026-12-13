@@ -1,5 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import type { AdminSession, PixSettings, PortalConfig, SupabaseSettings } from '../types/portal';
+import type {
+  AdminSession,
+  PixSettings,
+  PortalConfig,
+  SupabaseSettings,
+  WhatsAppGroupEntry,
+  YouTubeChannelEntry,
+} from '../types/portal';
 import { verifyAdminAccess } from '../utils/githubApi';
 
 const DRAFT_STORAGE_KEY = 'tgt_portal_draft_v1';
@@ -47,6 +54,8 @@ interface PortalContextValue {
   config: PortalConfig;
   pixSettings: PixSettings;
   supabaseSettings: SupabaseSettings;
+  whatsappGroups: WhatsAppGroupEntry[];
+  youtubeChannels: YouTubeChannelEntry[];
   loading: boolean;
   isDraft: boolean;
   adminSession: AdminSession | null;
@@ -272,12 +281,49 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     };
   }, [config.settings.supabase]);
 
+  const whatsappGroups = useMemo<WhatsAppGroupEntry[]>(() => {
+    const configured = config.settings.whatsappGroups;
+    if (Array.isArray(configured) && configured.length > 0) {
+      return configured;
+    }
+    return [
+      {
+        id: 'retrogamer-poa',
+        name: config.settings.whatsappGroupName || 'Grupo Retrogamer POA',
+        roleLabel: config.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
+        description:
+          'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
+        inviteUrl: config.settings.whatsappInviteUrl || '',
+      },
+    ];
+  }, [config.settings]);
+
+  const youtubeChannels = useMemo<YouTubeChannelEntry[]>(() => {
+    const configured = config.settings.youtubeChannels;
+    if (Array.isArray(configured) && configured.length > 0) {
+      return configured.filter((c) => c.url.trim());
+    }
+    if (config.settings.youtubeChannelUrl?.trim()) {
+      return [
+        {
+          id: 'yt-principal',
+          name: 'Canal YouTube',
+          description: '',
+          url: config.settings.youtubeChannelUrl.trim(),
+        },
+      ];
+    }
+    return [];
+  }, [config.settings]);
+
   return (
     <PortalContext.Provider
       value={{
         config,
         pixSettings,
         supabaseSettings,
+        whatsappGroups,
+        youtubeChannels,
         loading,
         isDraft,
         adminSession,

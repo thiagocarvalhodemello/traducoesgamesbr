@@ -13,7 +13,7 @@ import {
 import { usePortal } from '../context/PortalContext';
 
 export const Navbar: React.FC = () => {
-  const { config, isDraft, discardLocalDraft } = usePortal();
+  const { config, whatsappGroups, isDraft, discardLocalDraft } = usePortal();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -28,6 +28,11 @@ export const Navbar: React.FC = () => {
     } else {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleFooterGroupsNav = () => {
+    setMobileOpen(false);
+    document.getElementById('rodape-grupos')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -72,8 +77,9 @@ export const Navbar: React.FC = () => {
             <span className="font-display block text-sm font-extrabold tracking-wider text-white sm:text-base">
               {config.settings.siteName}
             </span>
-            <span className="font-mono-code block text-[10px] tracking-widest text-[#39ff14]">
-              {config.settings.whatsappRoleLabel}: {config.settings.whatsappGroupName}
+            <span className="font-mono-code block max-w-[260px] truncate text-[10px] tracking-widest text-[#39ff14] sm:max-w-none">
+              {config.settings.whatsappRoleLabel}:{' '}
+              {whatsappGroups.map((g) => g.name).join(' • ')}
             </span>
           </div>
         </Link>
@@ -121,11 +127,11 @@ export const Navbar: React.FC = () => {
           </Link>
           <button
             type="button"
-            onClick={() => handleSectionNav('comunidade')}
+            onClick={handleFooterGroupsNav}
             className="font-display inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold tracking-wider text-[#39ff14] uppercase transition hover:text-white"
           >
             <MessageCircle className="h-3.5 w-3.5" />
-            Retrogamer POA
+            Entrar no grupo
           </button>
         </nav>
 
@@ -176,10 +182,11 @@ export const Navbar: React.FC = () => {
             </Link>
             <button
               type="button"
-              onClick={() => handleSectionNav('comunidade')}
-              className="rounded-md px-3 py-2 text-left font-display text-xs font-semibold tracking-wider text-[#39ff14] uppercase hover:bg-[#39ff14]/10"
+              onClick={handleFooterGroupsNav}
+              className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-left font-display text-xs font-semibold tracking-wider text-[#39ff14] uppercase hover:bg-[#39ff14]/10"
             >
-              {config.settings.whatsappGroupName}
+              <MessageCircle className="h-4 w-4" />
+              Entrar no grupo
             </button>
           </div>
         </div>

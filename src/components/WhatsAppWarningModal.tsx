@@ -1,27 +1,49 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, MessageCircle, ClipboardList, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ClipboardList,
+  MessageCircle,
+  X,
+} from 'lucide-react';
+import type { WhatsAppGroupEntry } from '../types/portal';
 
 interface WhatsAppWarningModalProps {
   open: boolean;
-  inviteUrl: string;
-  groupName: string;
+  groups: WhatsAppGroupEntry[];
+  initialGroupId?: string;
   onClose: () => void;
 }
 
 export const WhatsAppWarningModal: React.FC<WhatsAppWarningModalProps> = ({
   open,
-  inviteUrl,
-  groupName,
+  groups,
+  initialGroupId,
   onClose,
 }) => {
   const navigate = useNavigate();
+  const [selectedId, setSelectedId] = useState<string>('');
+
+  useEffect(() => {
+    if (!open) return;
+    if (initialGroupId && groups.some((g) => g.id === initialGroupId)) {
+      setSelectedId(initialGroupId);
+      return;
+    }
+    const firstWithLink = groups.find((g) => g.inviteUrl.trim());
+    setSelectedId(firstWithLink?.id || groups[0]?.id || '');
+  }, [open, initialGroupId, groups]);
 
   if (!open) return null;
 
+  const selectedGroup =
+    groups.find((g) => g.id === selectedId) ?? groups[0] ?? null;
+  const hasInviteUrl = Boolean(selectedGroup?.inviteUrl?.trim());
+
   const handleConfirmJoin = () => {
-    if (inviteUrl) {
-      window.open(inviteUrl, '_blank', 'noopener,noreferrer');
+    if (selectedGroup?.inviteUrl?.trim()) {
+      window.open(selectedGroup.inviteUrl.trim(), '_blank', 'noopener,noreferrer');
     }
     onClose();
   };
@@ -38,7 +60,7 @@ export const WhatsAppWarningModal: React.FC<WhatsAppWarningModalProps> = ({
       aria-labelledby="whatsapp-warning-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     >
-      <div className="cyber-panel relative w-full max-w-lg rounded-2xl border-[#39ff14]/60 p-6 shadow-[0_0_40px_rgba(57,255,20,0.2)] sm:p-7">
+      <div className="cyber-panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border-[#39ff14]/60 p-6 shadow-[0_0_40px_rgba(57,255,20,0.2)] sm:p-7">
         <button
           type="button"
           onClick={onClose}
@@ -54,18 +76,67 @@ export const WhatsAppWarningModal: React.FC<WhatsAppWarningModalProps> = ({
           </div>
           <div>
             <span className="font-mono-code text-[11px] font-semibold tracking-wider text-[#39ff14] uppercase">
-              Aviso antes de entrar • {groupName}
+              Comunidade WhatsApp
             </span>
             <h2
               id="whatsapp-warning-title"
               className="font-display text-lg font-black text-white"
             >
-              Sobre o Grupo no WhatsApp
+              Escolha o Grupo & Leia o Aviso
             </h2>
           </div>
         </div>
 
-        <div className="mt-5 rounded-xl border border-[#ffe600]/40 bg-[#ffe600]/10 p-4 text-sm leading-relaxed text-slate-100">
+        {/* Seletor de grupos */}
+        {groups.length > 0 && (
+          <div className="mt-5 space-y-2">
+            <p className="font-mono-code text-xs font-semibold text-slate-300">
+              Selecione qual grupo deseja entrar:
+            </p>
+            <div className="space-y-2">
+              {groups.map((group) => {
+                const selected = selectedGroup?.id === group.id;
+                const activeLink = Boolean(group.inviteUrl?.trim());
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    onClick={() => setSelectedId(group.id)}
+                    className={`flex w-full cursor-pointer items-start justify-between gap-3 rounded-xl border p-3 text-left transition ${
+                      selected
+                        ? 'border-[#39ff14] bg-[#39ff14]/15 shadow-[0_0_16px_rgba(57,255,20,0.18)]'
+                        : 'border-slate-700/80 bg-[#07060f]/80 hover:border-[#39ff14]/50'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-display text-sm font-bold text-white">
+                          {group.name}
+                        </span>
+                        {!activeLink && (
+                          <span className="rounded border border-[#ffe600]/50 bg-[#ffe600]/10 px-1.5 py-0.5 font-mono-code text-[10px] text-[#ffe600]">
+                            Link pendente no ADM
+                          </span>
+                        )}
+                      </div>
+                      {group.description && (
+                        <p className="mt-1 text-xs text-slate-300">
+                          {group.description}
+                        </p>
+                      )}
+                    </div>
+                    {selected && (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#39ff14]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Aviso obrigatório */}
+        <div className="mt-4 rounded-xl border border-[#ffe600]/40 bg-[#ffe600]/10 p-4 text-sm leading-relaxed text-slate-100">
           Atenção: este grupo existe há 6 anos e é voltado para colecionismo e fãs de Retrogames, consoles físicos e jogos em emuladores. Não é um grupo focado em pedidos de tradução nem em traduções de jogos. Para solicitar traduções, utilize a página de pedidos do site.
         </div>
 
@@ -87,16 +158,15 @@ export const WhatsAppWarningModal: React.FC<WhatsAppWarningModalProps> = ({
             Ir para Pedidos
           </button>
 
-          {inviteUrl && (
-            <button
-              type="button"
-              onClick={handleConfirmJoin}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39ff14] bg-[#39ff14]/20 px-4 py-2.5 font-display text-xs font-bold text-white uppercase shadow-[0_0_18px_rgba(57,255,20,0.3)] transition hover:bg-[#39ff14]/35"
-            >
-              <MessageCircle className="h-4 w-4 text-[#39ff14]" />
-              Entendi, entrar no grupo
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={!hasInviteUrl}
+            onClick={handleConfirmJoin}
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39ff14] bg-[#39ff14]/20 px-4 py-2.5 font-display text-xs font-bold text-white uppercase shadow-[0_0_18px_rgba(57,255,20,0.3)] transition hover:bg-[#39ff14]/35 disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <MessageCircle className="h-4 w-4 text-[#39ff14]" />
+            Entendi, entrar no grupo
+          </button>
         </div>
       </div>
     </div>
