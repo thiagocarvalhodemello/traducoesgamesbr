@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T20:43:42.495Z",
+  "updatedAt": "2026-12-13T22:07:40.305Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -15,11 +15,16 @@
     "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
     "carouselIntervalSeconds": 3,
     "pix": {
-      "pixKey": "",
-      "merchantName": "THIAGO GAMES TRADUCOES",
+      "pixKey": "00706593030",
+      "merchantName": "Thiago Carvalho de Mello",
       "merchantCity": "PORTO ALEGRE",
       "minDonationAmount": 5,
-      "suggestedAmounts": [5, 10, 20, 50]
+      "suggestedAmounts": [
+        5,
+        10,
+        20,
+        50
+      ]
     },
     "supabase": {
       "url": "",
