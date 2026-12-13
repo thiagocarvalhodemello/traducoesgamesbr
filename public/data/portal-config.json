@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T22:09:14.031Z",
+  "updatedAt": "2026-12-13T22:15:53.651Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -27,8 +27,8 @@
       ]
     },
     "supabase": {
-      "url": "",
-      "anonKey": ""
+      "url": "https://ykqnxhrcystupilvewqd.supabase.co",
+      "anonKey": "sb_publishable_RG3XN0rEc69uuBv1PjkSJA_BsHs5p8f"
     }
   },
   "carousel": [
