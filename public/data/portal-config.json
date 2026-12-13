@@ -18,14 +18,16 @@
         "name": "Grupo Retrogamer POA",
         "roleLabel": "ADM Grupo WhatsApp",
         "description": "Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores em Porto Alegre e região.",
-        "inviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG"
+        "inviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
+        "active": true
       },
       {
         "id": "retrogamer-rs",
         "name": "Grupo Retrogamer RS",
         "roleLabel": "ADM Grupo WhatsApp",
         "description": "Comunidade Retrogamer do Rio Grande do Sul — colecionismo, consoles físicos e emuladores.",
-        "inviteUrl": ""
+        "inviteUrl": "",
+        "active": false
       }
     ],
     "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
@@ -34,7 +36,8 @@
         "id": "thiago-oak-games",
         "name": "Thiago Oak Games",
         "description": "Gameplays e demonstrações das traduções PT-BR",
-        "url": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK"
+        "url": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
+        "active": true
       }
     ],
     "carouselIntervalSeconds": 3,

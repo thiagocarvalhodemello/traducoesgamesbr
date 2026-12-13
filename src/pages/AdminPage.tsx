@@ -1538,59 +1538,74 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 3: CONFIGURAÇÕES DO PORTAL, GRUPOS & CANAIS */}
       {activeTab === 'settings' && (() => {
-        const draftGroups: WhatsAppGroupEntry[] =
-          Array.isArray(draft.settings.whatsappGroups) &&
-          draft.settings.whatsappGroups.length > 0
-            ? draft.settings.whatsappGroups
-            : [
+        const draftGroups: WhatsAppGroupEntry[] = Array.isArray(
+          draft.settings.whatsappGroups,
+        )
+          ? draft.settings.whatsappGroups
+          : draft.settings.whatsappGroupName?.trim()
+            ? [
                 {
                   id: 'retrogamer-poa',
-                  name: draft.settings.whatsappGroupName || 'Grupo Retrogamer POA',
+                  name: draft.settings.whatsappGroupName,
                   roleLabel: draft.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
                   description:
                     'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
                   inviteUrl: draft.settings.whatsappInviteUrl || '',
+                  active: Boolean(draft.settings.whatsappInviteUrl?.trim()),
                 },
-              ];
+              ]
+            : [];
 
-        const draftChannels: YouTubeChannelEntry[] =
-          Array.isArray(draft.settings.youtubeChannels) &&
-          draft.settings.youtubeChannels.length > 0
-            ? draft.settings.youtubeChannels
-            : draft.settings.youtubeChannelUrl?.trim()
-              ? [
-                  {
-                    id: 'yt-principal',
-                    name: 'Canal YouTube',
-                    description: '',
-                    url: draft.settings.youtubeChannelUrl,
-                  },
-                ]
-              : [];
+        const draftChannels: YouTubeChannelEntry[] = Array.isArray(
+          draft.settings.youtubeChannels,
+        )
+          ? draft.settings.youtubeChannels
+          : draft.settings.youtubeChannelUrl?.trim()
+            ? [
+                {
+                  id: 'yt-principal',
+                  name: 'Canal YouTube',
+                  description: '',
+                  url: draft.settings.youtubeChannelUrl,
+                  active: true,
+                },
+              ]
+            : [];
 
         const commitGroups = (nextGroups: WhatsAppGroupEntry[]) => {
-          const primary = nextGroups[0];
+          const primaryActive = nextGroups.find(
+            (g) =>
+              g.active !== false &&
+              g.name.trim().length > 0 &&
+              g.inviteUrl.trim().length > 0,
+          );
           updateDraft((prev) => ({
             ...prev,
             settings: {
               ...prev.settings,
               whatsappGroups: nextGroups,
-              whatsappGroupName: primary?.name ?? prev.settings.whatsappGroupName,
+              whatsappGroupName:
+                primaryActive?.name ?? prev.settings.whatsappGroupName,
               whatsappRoleLabel:
-                primary?.roleLabel || prev.settings.whatsappRoleLabel,
-              whatsappInviteUrl: primary?.inviteUrl ?? '',
+                primaryActive?.roleLabel || prev.settings.whatsappRoleLabel,
+              whatsappInviteUrl: primaryActive?.inviteUrl ?? '',
             },
           }));
         };
 
         const commitChannels = (nextChannels: YouTubeChannelEntry[]) => {
-          const primary = nextChannels[0];
+          const primaryActive = nextChannels.find(
+            (c) =>
+              c.active !== false &&
+              c.name.trim().length > 0 &&
+              c.url.trim().length > 0,
+          );
           updateDraft((prev) => ({
             ...prev,
             settings: {
               ...prev.settings,
               youtubeChannels: nextChannels,
-              youtubeChannelUrl: primary?.url ?? '',
+              youtubeChannelUrl: primaryActive?.url ?? '',
             },
           }));
         };
@@ -1683,7 +1698,7 @@ export const AdminPage: React.FC = () => {
                     Grupos de WhatsApp ({draftGroups.length})
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-400">
-                    Os grupos cadastrados aparecem no rodapé e no seletor de entrada ao clicar em "Entrar no grupo".
+                    Um grupo só é exibido no site quando tiver Nome + Link preenchidos e estiver marcado como <strong>Ativo</strong>.
                   </p>
                 </div>
                 <button
@@ -1693,11 +1708,11 @@ export const AdminPage: React.FC = () => {
                       ...draftGroups,
                       {
                         id: `grupo-${Date.now()}`,
-                        name: 'Novo Grupo WhatsApp',
+                        name: '',
                         roleLabel: draft.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
-                        description:
-                          'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
+                        description: '',
                         inviteUrl: '',
+                        active: true,
                       },
                     ])
                   }
@@ -1728,119 +1743,180 @@ export const AdminPage: React.FC = () => {
                 />
               </div>
 
-              <div className="mt-4 space-y-3">
-                {draftGroups.map((group, gIdx) => (
-                  <div
-                    key={group.id}
-                    className="rounded-xl border border-[#39ff14]/25 bg-[#07060f]/90 p-3.5"
-                  >
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
-                          Nome do Grupo
-                        </label>
-                        <input
-                          type="text"
-                          value={group.name}
-                          onChange={(e) =>
-                            commitGroups(
-                              draftGroups.map((item) =>
-                                item.id === group.id
-                                  ? { ...item, name: e.target.value }
-                                  : item,
-                              ),
-                            )
-                          }
-                          className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
-                        />
-                      </div>
-                      <div>
-                        <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
-                          Link de Convite WhatsApp
-                        </label>
-                        <input
-                          type="url"
-                          value={group.inviteUrl}
-                          onChange={(e) =>
-                            commitGroups(
-                              draftGroups.map((item) =>
-                                item.id === group.id
-                                  ? { ...item, inviteUrl: e.target.value }
-                                  : item,
-                              ),
-                            )
-                          }
-                          placeholder="https://chat.whatsapp.com/..."
-                          className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
-                        />
-                      </div>
-                      <div className="sm:col-span-2">
-                        <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
-                          Informações / Descrição do Grupo
-                        </label>
-                        <input
-                          type="text"
-                          value={group.description ?? ''}
-                          onChange={(e) =>
-                            commitGroups(
-                              draftGroups.map((item) =>
-                                item.id === group.id
-                                  ? { ...item, description: e.target.value }
-                                  : item,
-                              ),
-                            )
-                          }
-                          placeholder="Descrição exibida no rodapé e ao escolher o grupo"
-                          className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
-                        />
-                      </div>
-                    </div>
+              {draftGroups.length === 0 ? (
+                <p className="mt-4 text-xs text-slate-400">
+                  Nenhum grupo cadastrado. Clique em <strong>Adicionar Grupo</strong> para criar.
+                </p>
+              ) : (
+                <div className="mt-4 space-y-3">
+                  {draftGroups.map((group, gIdx) => {
+                    const isGroupActive = group.active !== false;
+                    const isGroupReady =
+                      isGroupActive &&
+                      group.name.trim().length > 0 &&
+                      group.inviteUrl.trim().length > 0;
+                    return (
+                      <div
+                        key={group.id}
+                        className={`rounded-xl border p-3.5 ${
+                          isGroupReady
+                            ? 'border-[#39ff14]/45 bg-[#07060f]/90'
+                            : 'border-slate-700 bg-[#07060f]/65'
+                        }`}
+                      >
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 font-mono-code text-[10px] font-bold ${
+                              isGroupReady
+                                ? 'border border-[#39ff14]/50 bg-[#39ff14]/15 text-[#39ff14]'
+                                : 'border border-[#ffe600]/45 bg-[#ffe600]/10 text-[#ffe600]'
+                            }`}
+                          >
+                            {isGroupReady
+                              ? 'VISÍVEL NO SITE'
+                              : !isGroupActive
+                                ? 'OCULTO (INATIVO)'
+                                : 'OCULTO (PREENCHA NOME E LINK)'}
+                          </span>
 
-                    <div className="mt-2.5 flex justify-end gap-1.5">
-                      <button
-                        type="button"
-                        disabled={gIdx === 0}
-                        onClick={() => {
-                          const next = [...draftGroups];
-                          [next[gIdx - 1], next[gIdx]] = [next[gIdx], next[gIdx - 1]];
-                          commitGroups(next);
-                        }}
-                        className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
-                        title="Subir"
-                      >
-                        <ArrowUp className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={gIdx === draftGroups.length - 1}
-                        onClick={() => {
-                          const next = [...draftGroups];
-                          [next[gIdx], next[gIdx + 1]] = [next[gIdx + 1], next[gIdx]];
-                          commitGroups(next);
-                        }}
-                        className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
-                        title="Descer"
-                      >
-                        <ArrowDown className="h-3.5 w-3.5" />
-                      </button>
-                      {draftGroups.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            commitGroups(
-                              draftGroups.filter((item) => item.id !== group.id),
-                            )
-                          }
-                          className="cursor-pointer rounded border border-[#ff2a85]/40 p-1 text-[#ff2a85] hover:bg-[#ff2a85]/20"
-                          title="Remover grupo"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                commitGroups(
+                                  draftGroups.map((item) =>
+                                    item.id === group.id
+                                      ? { ...item, active: !isGroupActive }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2.5 py-1 font-mono-code text-[11px] font-bold ${
+                                isGroupActive
+                                  ? 'border-[#39ff14]/60 bg-[#39ff14]/15 text-[#39ff14]'
+                                  : 'border-slate-600 bg-[#0d0a1f] text-slate-400 hover:border-[#39ff14]/50'
+                              }`}
+                            >
+                              {isGroupActive ? (
+                                <>
+                                  <Eye className="h-3.5 w-3.5" />
+                                  Ativo
+                                </>
+                              ) : (
+                                <>
+                                  <EyeOff className="h-3.5 w-3.5" />
+                                  Inativo
+                                </>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={gIdx === 0}
+                              onClick={() => {
+                                const next = [...draftGroups];
+                                [next[gIdx - 1], next[gIdx]] = [next[gIdx], next[gIdx - 1]];
+                                commitGroups(next);
+                              }}
+                              className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                              title="Subir"
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={gIdx === draftGroups.length - 1}
+                              onClick={() => {
+                                const next = [...draftGroups];
+                                [next[gIdx], next[gIdx + 1]] = [next[gIdx + 1], next[gIdx]];
+                                commitGroups(next);
+                              }}
+                              className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                              title="Descer"
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                commitGroups(
+                                  draftGroups.filter((item) => item.id !== group.id),
+                                )
+                              }
+                              className="cursor-pointer rounded border border-[#ff2a85]/40 p-1 text-[#ff2a85] hover:bg-[#ff2a85]/20"
+                              title="Remover grupo"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <div>
+                            <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                              Nome do Grupo
+                            </label>
+                            <input
+                              type="text"
+                              value={group.name}
+                              onChange={(e) =>
+                                commitGroups(
+                                  draftGroups.map((item) =>
+                                    item.id === group.id
+                                      ? { ...item, name: e.target.value }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              placeholder="Ex.: Grupo Retrogamer RS"
+                              className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
+                            />
+                          </div>
+                          <div>
+                            <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                              Link de Convite WhatsApp
+                            </label>
+                            <input
+                              type="url"
+                              value={group.inviteUrl}
+                              onChange={(e) =>
+                                commitGroups(
+                                  draftGroups.map((item) =>
+                                    item.id === group.id
+                                      ? { ...item, inviteUrl: e.target.value }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              placeholder="https://chat.whatsapp.com/..."
+                              className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
+                            />
+                          </div>
+                          <div className="sm:col-span-2">
+                            <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                              Informações / Descrição do Grupo
+                            </label>
+                            <input
+                              type="text"
+                              value={group.description ?? ''}
+                              onChange={(e) =>
+                                commitGroups(
+                                  draftGroups.map((item) =>
+                                    item.id === group.id
+                                      ? { ...item, description: e.target.value }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              placeholder="Descrição exibida no rodapé e ao escolher o grupo"
+                              className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#39ff14]"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Múltiplos Canais YouTube */}
@@ -1852,7 +1928,7 @@ export const AdminPage: React.FC = () => {
                     Canais do YouTube ({draftChannels.length})
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-400">
-                    Adicione um ou mais canais. Quando houver mais de um canal, o visitante escolhe qual canal abrir.
+                    Um canal só é exibido no site quando tiver Nome + URL preenchidos e estiver marcado como <strong>Ativo</strong>.
                   </p>
                 </div>
                 <button
@@ -1862,141 +1938,198 @@ export const AdminPage: React.FC = () => {
                       ...draftChannels,
                       {
                         id: `yt-${Date.now()}`,
-                        name: `Canal YouTube ${draftChannels.length + 1}`,
+                        name: '',
                         description: '',
                         url: '',
+                        active: true,
                       },
                     ])
                   }
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#ff2a85]/60 bg-[#ff2a85]/15 px-3 py-1.5 font-display text-xs font-bold text-[#ff8dc0] uppercase hover:bg-[#ff2a85]/25 hover:text-white"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  Adicionar Canal
+                  Adicionar Canal YouTube
                 </button>
               </div>
 
               {draftChannels.length === 0 ? (
                 <p className="mt-3 text-xs text-slate-400">
-                  Nenhum canal do YouTube cadastrado ainda. Clique em "Adicionar Canal".
+                  Nenhum canal do YouTube cadastrado ainda. Clique em <strong>Adicionar Canal YouTube</strong>.
                 </p>
               ) : (
                 <div className="mt-4 space-y-3">
-                  {draftChannels.map((channel, cIdx) => (
-                    <div
-                      key={channel.id}
-                      className="rounded-xl border border-[#ff2a85]/25 bg-[#07060f]/90 p-3.5"
-                    >
-                      <div className="grid gap-3 sm:grid-cols-2">
-                        <div>
-                          <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
-                            Nome do Canal
-                          </label>
-                          <input
-                            type="text"
-                            value={channel.name}
-                            onChange={(e) =>
-                              commitChannels(
-                                draftChannels.map((item) =>
-                                  item.id === channel.id
-                                    ? { ...item, name: e.target.value }
-                                    : item,
-                                ),
-                              )
-                            }
-                            placeholder="Ex.: Thiago Oak Games"
-                            className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
-                          />
-                        </div>
-                        <div>
-                          <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
-                            URL do Canal
-                          </label>
-                          <input
-                            type="url"
-                            value={channel.url}
-                            onChange={(e) =>
-                              commitChannels(
-                                draftChannels.map((item) =>
-                                  item.id === channel.id
-                                    ? { ...item, url: e.target.value }
-                                    : item,
-                                ),
-                              )
-                            }
-                            placeholder="https://www.youtube.com/@..."
-                            className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
-                          <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
-                            Descrição do Canal (opcional)
-                          </label>
-                          <input
-                            type="text"
-                            value={channel.description ?? ''}
-                            onChange={(e) =>
-                              commitChannels(
-                                draftChannels.map((item) =>
-                                  item.id === channel.id
-                                    ? { ...item, description: e.target.value }
-                                    : item,
-                                ),
-                              )
-                            }
-                            placeholder="Ex.: Gameplays, testes e traduções PT-BR"
-                            className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
-                          />
-                        </div>
-                      </div>
+                  {draftChannels.map((channel, cIdx) => {
+                    const isChannelActive = channel.active !== false;
+                    const isChannelReady =
+                      isChannelActive &&
+                      channel.name.trim().length > 0 &&
+                      channel.url.trim().length > 0;
+                    return (
+                      <div
+                        key={channel.id}
+                        className={`rounded-xl border p-3.5 ${
+                          isChannelReady
+                            ? 'border-[#ff2a85]/45 bg-[#07060f]/90'
+                            : 'border-slate-700 bg-[#07060f]/65'
+                        }`}
+                      >
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 font-mono-code text-[10px] font-bold ${
+                              isChannelReady
+                                ? 'border border-[#39ff14]/50 bg-[#39ff14]/15 text-[#39ff14]'
+                                : 'border border-[#ffe600]/45 bg-[#ffe600]/10 text-[#ffe600]'
+                            }`}
+                          >
+                            {isChannelReady
+                              ? 'VISÍVEL NO SITE'
+                              : !isChannelActive
+                                ? 'OCULTO (INATIVO)'
+                                : 'OCULTO (PREENCHA NOME E URL)'}
+                          </span>
 
-                      <div className="mt-2.5 flex justify-end gap-1.5">
-                        <button
-                          type="button"
-                          disabled={cIdx === 0}
-                          onClick={() => {
-                            const next = [...draftChannels];
-                            [next[cIdx - 1], next[cIdx]] = [
-                              next[cIdx],
-                              next[cIdx - 1],
-                            ];
-                            commitChannels(next);
-                          }}
-                          className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
-                          title="Subir"
-                        >
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          disabled={cIdx === draftChannels.length - 1}
-                          onClick={() => {
-                            const next = [...draftChannels];
-                            [next[cIdx], next[cIdx + 1]] = [
-                              next[cIdx + 1],
-                              next[cIdx],
-                            ];
-                            commitChannels(next);
-                          }}
-                          className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
-                          title="Descer"
-                        >
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            commitChannels(
-                              draftChannels.filter((item) => item.id !== channel.id),
-                            )
-                          }
-                          className="cursor-pointer rounded border border-[#ff2a85]/40 p-1 text-[#ff2a85] hover:bg-[#ff2a85]/20"
-                          title="Remover canal"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                commitChannels(
+                                  draftChannels.map((item) =>
+                                    item.id === channel.id
+                                      ? { ...item, active: !isChannelActive }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2.5 py-1 font-mono-code text-[11px] font-bold ${
+                                isChannelActive
+                                  ? 'border-[#39ff14]/60 bg-[#39ff14]/15 text-[#39ff14]'
+                                  : 'border-slate-600 bg-[#0d0a1f] text-slate-400 hover:border-[#39ff14]/50'
+                              }`}
+                            >
+                              {isChannelActive ? (
+                                <>
+                                  <Eye className="h-3.5 w-3.5" />
+                                  Ativo
+                                </>
+                              ) : (
+                                <>
+                                  <EyeOff className="h-3.5 w-3.5" />
+                                  Inativo
+                                </>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={cIdx === 0}
+                              onClick={() => {
+                                const next = [...draftChannels];
+                                [next[cIdx - 1], next[cIdx]] = [
+                                  next[cIdx],
+                                  next[cIdx - 1],
+                                ];
+                                commitChannels(next);
+                              }}
+                              className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                              title="Subir"
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={cIdx === draftChannels.length - 1}
+                              onClick={() => {
+                                const next = [...draftChannels];
+                                [next[cIdx], next[cIdx + 1]] = [
+                                  next[cIdx + 1],
+                                  next[cIdx],
+                                ];
+                                commitChannels(next);
+                              }}
+                              className="cursor-pointer rounded border border-slate-700 p-1 text-slate-300 disabled:opacity-40"
+                              title="Descer"
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                commitChannels(
+                                  draftChannels.filter((item) => item.id !== channel.id),
+                                )
+                              }
+                              className="cursor-pointer rounded border border-[#ff2a85]/40 p-1 text-[#ff2a85] hover:bg-[#ff2a85]/20"
+                              title="Remover canal"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <div>
+                            <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                              Nome do Canal
+                            </label>
+                            <input
+                              type="text"
+                              value={channel.name}
+                              onChange={(e) =>
+                                commitChannels(
+                                  draftChannels.map((item) =>
+                                    item.id === channel.id
+                                      ? { ...item, name: e.target.value }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              placeholder="Ex.: Thiago Oak Games"
+                              className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
+                            />
+                          </div>
+                          <div>
+                            <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                              URL do Canal
+                            </label>
+                            <input
+                              type="url"
+                              value={channel.url}
+                              onChange={(e) =>
+                                commitChannels(
+                                  draftChannels.map((item) =>
+                                    item.id === channel.id
+                                      ? { ...item, url: e.target.value }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              placeholder="https://www.youtube.com/@..."
+                              className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
+                            />
+                          </div>
+                          <div className="sm:col-span-2">
+                            <label className="mb-1 block font-mono-code text-[11px] text-slate-300">
+                              Descrição do Canal (opcional)
+                            </label>
+                            <input
+                              type="text"
+                              value={channel.description ?? ''}
+                              onChange={(e) =>
+                                commitChannels(
+                                  draftChannels.map((item) =>
+                                    item.id === channel.id
+                                      ? { ...item, description: e.target.value }
+                                      : item,
+                                  ),
+                                )
+                              }
+                              placeholder="Ex.: Gameplays, testes e traduções PT-BR"
+                              className="w-full rounded-lg border border-slate-700 bg-[#0d0a1f] px-3 py-2 text-xs text-white outline-none focus:border-[#ff2a85]"
+                            />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>

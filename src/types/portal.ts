@@ -17,6 +17,7 @@ export interface WhatsAppGroupEntry {
   roleLabel?: string;
   description?: string;
   inviteUrl: string;
+  active?: boolean;
 }
 
 export interface YouTubeChannelEntry {
@@ -24,6 +25,7 @@ export interface YouTubeChannelEntry {
   name: string;
   description?: string;
   url: string;
+  active?: boolean;
 }
 
 export interface PortalSettings {

@@ -78,17 +78,17 @@ export const Footer: React.FC = () => {
                 {settings.whatsappRoleLabel}
               </div>
 
-              <div className="mt-2.5 space-y-2.5">
-                {whatsappGroups.map((group) => (
-                  <div
-                    key={group.id}
-                    className="rounded-lg border border-[#39ff14]/25 bg-[#07060f]/75 p-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-display text-sm font-bold text-white">
-                        {group.name}
-                      </p>
-                      {group.inviteUrl.trim() ? (
+              {whatsappGroups.length > 0 ? (
+                <div className="mt-2.5 space-y-2.5">
+                  {whatsappGroups.map((group) => (
+                    <div
+                      key={group.id}
+                      className="rounded-lg border border-[#39ff14]/25 bg-[#07060f]/75 p-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-display text-sm font-bold text-white">
+                          {group.name}
+                        </p>
                         <button
                           type="button"
                           onClick={() => openGroupModal(group.id)}
@@ -97,22 +97,22 @@ export const Footer: React.FC = () => {
                           <MessageCircle className="h-3 w-3" />
                           Entrar
                         </button>
-                      ) : (
-                        <span className="rounded border border-slate-700 px-2 py-0.5 font-mono-code text-[10px] text-slate-400">
-                          Em breve
-                        </span>
+                      </div>
+                      {group.description && (
+                        <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                          {group.description}
+                        </p>
                       )}
                     </div>
-                    {group.description && (
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                        {group.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-2 text-xs text-slate-300">
+                  Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.
+                </p>
+              )}
 
-              {whatsappGroups.some((g) => g.inviteUrl.trim()) && (
+              {whatsappGroups.length > 1 && (
                 <button
                   type="button"
                   onClick={() => openGroupModal()}

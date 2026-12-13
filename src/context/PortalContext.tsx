@@ -283,25 +283,42 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const whatsappGroups = useMemo<WhatsAppGroupEntry[]>(() => {
     const configured = config.settings.whatsappGroups;
-    if (Array.isArray(configured) && configured.length > 0) {
-      return configured;
+    if (Array.isArray(configured)) {
+      return configured.filter(
+        (g) =>
+          g.active !== false &&
+          g.name.trim().length > 0 &&
+          g.inviteUrl.trim().length > 0,
+      );
     }
-    return [
-      {
-        id: 'retrogamer-poa',
-        name: config.settings.whatsappGroupName || 'Grupo Retrogamer POA',
-        roleLabel: config.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
-        description:
-          'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
-        inviteUrl: config.settings.whatsappInviteUrl || '',
-      },
-    ];
+    if (
+      config.settings.whatsappGroupName?.trim() &&
+      config.settings.whatsappInviteUrl?.trim()
+    ) {
+      return [
+        {
+          id: 'retrogamer-poa',
+          name: config.settings.whatsappGroupName.trim(),
+          roleLabel: config.settings.whatsappRoleLabel || 'ADM Grupo WhatsApp',
+          description:
+            'Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores.',
+          inviteUrl: config.settings.whatsappInviteUrl.trim(),
+          active: true,
+        },
+      ];
+    }
+    return [];
   }, [config.settings]);
 
   const youtubeChannels = useMemo<YouTubeChannelEntry[]>(() => {
     const configured = config.settings.youtubeChannels;
-    if (Array.isArray(configured) && configured.length > 0) {
-      return configured.filter((c) => c.url.trim());
+    if (Array.isArray(configured)) {
+      return configured.filter(
+        (c) =>
+          c.active !== false &&
+          c.name.trim().length > 0 &&
+          c.url.trim().length > 0,
+      );
     }
     if (config.settings.youtubeChannelUrl?.trim()) {
       return [
@@ -310,6 +327,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           name: 'Canal YouTube',
           description: '',
           url: config.settings.youtubeChannelUrl.trim(),
+          active: true,
         },
       ];
     }

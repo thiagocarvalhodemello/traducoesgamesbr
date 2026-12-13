@@ -88,8 +88,9 @@ export const HomePage: React.FC = () => {
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#39ff14]/50 bg-[#39ff14]/10 px-3.5 py-1.5 shadow-[0_0_20px_rgba(57,255,20,0.18)]">
                 <MessageCircle className="h-4 w-4 text-[#39ff14]" />
                 <span className="font-mono-code text-xs font-semibold tracking-wider text-[#39ff14] uppercase">
-                  {config.settings.whatsappRoleLabel}:{' '}
-                  {whatsappGroups.map((g) => g.name).join(' • ')}
+                  {whatsappGroups.length > 0
+                    ? `${config.settings.whatsappRoleLabel}: ${whatsappGroups.map((g) => g.name).join(' • ')}`
+                    : config.settings.whatsappRoleLabel}
                 </span>
               </div>
 
@@ -309,7 +310,9 @@ export const HomePage: React.FC = () => {
                 {config.settings.whatsappRoleLabel}
               </div>
               <h2 className="font-display text-2xl font-black tracking-wide text-white sm:text-3xl">
-                {whatsappGroups.map((g) => g.name).join(' & ')}
+                {whatsappGroups.length > 0
+                  ? whatsappGroups.map((g) => g.name).join(' & ')
+                  : config.settings.whatsappGroupName}
               </h2>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
                 Espaço oficial da galera que respira videogame clássico em Porto Alegre, no Rio Grande do Sul e em todo o Brasil.

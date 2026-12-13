@@ -78,8 +78,9 @@ export const Navbar: React.FC = () => {
               {config.settings.siteName}
             </span>
             <span className="font-mono-code block max-w-[260px] truncate text-[10px] tracking-widest text-[#39ff14] sm:max-w-none">
-              {config.settings.whatsappRoleLabel}:{' '}
-              {whatsappGroups.map((g) => g.name).join(' • ')}
+              {whatsappGroups.length > 0
+                ? `${config.settings.whatsappRoleLabel}: ${whatsappGroups.map((g) => g.name).join(' • ')}`
+                : config.settings.whatsappRoleLabel}
             </span>
           </div>
         </Link>
