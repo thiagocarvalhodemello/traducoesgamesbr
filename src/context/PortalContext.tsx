@@ -1,9 +1,22 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import type { AdminSession, PortalConfig } from '../types/portal';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { AdminSession, PixSettings, PortalConfig, SupabaseSettings } from '../types/portal';
 import { verifyAdminAccess } from '../utils/githubApi';
 
 const DRAFT_STORAGE_KEY = 'tgt_portal_draft_v1';
 const SESSION_STORAGE_KEY = 'tgt_admin_session_v1';
+
+const DEFAULT_PIX_SETTINGS: PixSettings = {
+  pixKey: '',
+  merchantName: 'THIAGO GAMES TRADUCOES',
+  merchantCity: 'PORTO ALEGRE',
+  minDonationAmount: 5,
+  suggestedAmounts: [5, 10, 20, 50],
+};
+
+const DEFAULT_SUPABASE_SETTINGS: SupabaseSettings = {
+  url: '',
+  anonKey: '',
+};
 
 const FALLBACK_CONFIG: PortalConfig = {
   version: 1,
@@ -23,6 +36,8 @@ const FALLBACK_CONFIG: PortalConfig = {
     whatsappInviteUrl: '',
     youtubeChannelUrl: '',
     carouselIntervalSeconds: 6,
+    pix: DEFAULT_PIX_SETTINGS,
+    supabase: DEFAULT_SUPABASE_SETTINGS,
   },
   carousel: [],
   projects: [],
@@ -30,6 +45,8 @@ const FALLBACK_CONFIG: PortalConfig = {
 
 interface PortalContextValue {
   config: PortalConfig;
+  pixSettings: PixSettings;
+  supabaseSettings: SupabaseSettings;
   loading: boolean;
   isDraft: boolean;
   adminSession: AdminSession | null;
@@ -227,10 +244,40 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setAdminSession(null);
   }, []);
 
+  const pixSettings = useMemo<PixSettings>(() => {
+    const raw = config.settings.pix;
+    const amounts =
+      Array.isArray(raw?.suggestedAmounts) && raw.suggestedAmounts.length > 0
+        ? raw.suggestedAmounts.filter((n) => typeof n === 'number' && n > 0)
+        : DEFAULT_PIX_SETTINGS.suggestedAmounts;
+    return {
+      pixKey: raw?.pixKey ?? '',
+      merchantName: raw?.merchantName || DEFAULT_PIX_SETTINGS.merchantName,
+      merchantCity: raw?.merchantCity || DEFAULT_PIX_SETTINGS.merchantCity,
+      minDonationAmount:
+        typeof raw?.minDonationAmount === 'number' && raw.minDonationAmount >= 1
+          ? raw.minDonationAmount
+          : DEFAULT_PIX_SETTINGS.minDonationAmount,
+      suggestedAmounts:
+        amounts.length > 0 ? amounts : DEFAULT_PIX_SETTINGS.suggestedAmounts,
+    };
+  }, [config.settings.pix]);
+
+  const supabaseSettings = useMemo<SupabaseSettings>(() => {
+    const envUrl = import.meta.env.VITE_SUPABASE_URL ?? '';
+    const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
+    return {
+      url: config.settings.supabase?.url?.trim() || envUrl.trim(),
+      anonKey: config.settings.supabase?.anonKey?.trim() || envKey.trim(),
+    };
+  }, [config.settings.supabase]);
+
   return (
     <PortalContext.Provider
       value={{
         config,
+        pixSettings,
+        supabaseSettings,
         loading,
         isDraft,
         adminSession,

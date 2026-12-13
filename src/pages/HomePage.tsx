@@ -10,16 +10,20 @@ import {
   Cpu,
   Youtube,
   Filter,
+  ClipboardList,
+  ListOrdered,
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { NewsCarousel } from '../components/NewsCarousel';
 import { ProjectCard } from '../components/ProjectCard';
+import { WhatsAppWarningModal } from '../components/WhatsAppWarningModal';
 
 export const HomePage: React.FC = () => {
   const { config, loading } = usePortal();
   const [search, setSearch] = useState('');
   const [platformFilter, setPlatformFilter] = useState('Todas');
   const [statusFilter, setStatusFilter] = useState('Todos');
+  const [waModalOpen, setWaModalOpen] = useState(false);
 
   const visibleProjects = useMemo(() => {
     return [...config.projects]
@@ -108,16 +112,31 @@ export const HomePage: React.FC = () => {
                   Explorar Traduções
                 </button>
 
+                <Link
+                  to="/fazer-pedido"
+                  className="neon-btn-pink inline-flex items-center gap-2 rounded-xl px-5 py-3 font-display text-xs font-bold tracking-wider uppercase sm:text-sm"
+                >
+                  <ClipboardList className="h-4 w-4" />
+                  Fazer Pedido
+                </Link>
+
+                <Link
+                  to="/fila"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#9d4edd]/60 bg-[#9d4edd]/15 px-4 py-3 font-display text-xs font-bold tracking-wider text-[#e9d5ff] uppercase transition hover:bg-[#9d4edd]/30 sm:text-sm"
+                >
+                  <ListOrdered className="h-4 w-4" />
+                  Fila de Pedidos
+                </Link>
+
                 {config.settings.whatsappInviteUrl ? (
-                  <a
-                    href={config.settings.whatsappInviteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#39ff14]/60 bg-[#39ff14]/12 px-5 py-3 font-display text-xs font-bold tracking-wider text-[#39ff14] uppercase transition hover:bg-[#39ff14]/25 hover:text-white sm:text-sm"
+                  <button
+                    type="button"
+                    onClick={() => setWaModalOpen(true)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#39ff14]/60 bg-[#39ff14]/12 px-5 py-3 font-display text-xs font-bold tracking-wider text-[#39ff14] uppercase transition hover:bg-[#39ff14]/25 hover:text-white sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    {config.settings.whatsappGroupName}
-                  </a>
+                    Entrar no grupo
+                  </button>
                 ) : (
                   <button
                     type="button"
@@ -307,15 +326,14 @@ export const HomePage: React.FC = () => {
 
             <div className="flex flex-wrap gap-3">
               {config.settings.whatsappInviteUrl ? (
-                <a
-                  href={config.settings.whatsappInviteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#39ff14] bg-[#39ff14]/20 px-6 py-3.5 font-display text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(57,255,20,0.35)] transition hover:bg-[#39ff14]/35"
+                <button
+                  type="button"
+                  onClick={() => setWaModalOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#39ff14] bg-[#39ff14]/20 px-6 py-3.5 font-display text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_24px_rgba(57,255,20,0.35)] transition hover:bg-[#39ff14]/35"
                 >
                   <MessageCircle className="h-4 w-4 text-[#39ff14]" />
-                  Entrar no WhatsApp
-                </a>
+                  Entrar no grupo
+                </button>
               ) : (
                 <Link
                   to="/admin"
@@ -341,6 +359,13 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <WhatsAppWarningModal
+        open={waModalOpen}
+        inviteUrl={config.settings.whatsappInviteUrl}
+        groupName={config.settings.whatsappGroupName}
+        onClose={() => setWaModalOpen(false)}
+      />
     </main>
   );
 };

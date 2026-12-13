@@ -7,6 +7,8 @@ import {
   MessageCircle,
   AlertTriangle,
   RotateCcw,
+  ClipboardList,
+  ListOrdered,
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 
@@ -47,7 +49,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void discardLocalDraft()}
-                className="inline-flex items-center gap-1 rounded border border-[#ffe600]/40 px-2 py-0.5 hover:bg-[#ffe600]/20"
+                className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#ffe600]/40 px-2 py-0.5 hover:bg-[#ffe600]/20"
               >
                 <RotateCcw className="h-3 w-3" />
                 Descartar Rascunho
@@ -77,7 +79,7 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           <Link
             to="/"
             className={`font-display text-xs font-semibold tracking-wider uppercase transition ${
@@ -95,6 +97,28 @@ export const Navbar: React.FC = () => {
           >
             Traduções
           </button>
+          <Link
+            to="/fila"
+            className={`inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-wider uppercase transition ${
+              location.pathname === '/fila'
+                ? 'text-[#00f0ff] neon-text-cyan'
+                : 'text-slate-300 hover:text-[#00f0ff]'
+            }`}
+          >
+            <ListOrdered className="h-3.5 w-3.5" />
+            Fila de Pedidos
+          </Link>
+          <Link
+            to="/fazer-pedido"
+            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-bold tracking-wider uppercase transition ${
+              location.pathname === '/fazer-pedido'
+                ? 'border-[#ff2a85] bg-[#ff2a85]/25 text-white shadow-[0_0_14px_rgba(255,42,133,0.35)]'
+                : 'border-[#ff2a85]/55 bg-[#ff2a85]/15 text-[#ff8dc0] hover:border-[#ff2a85] hover:bg-[#ff2a85]/25 hover:text-white'
+            }`}
+          >
+            <ClipboardList className="h-3.5 w-3.5" />
+            Fazer Pedido
+          </Link>
           <button
             type="button"
             onClick={() => handleSectionNav('comunidade')}
@@ -110,7 +134,7 @@ export const Navbar: React.FC = () => {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Abrir menu"
-          className="inline-flex items-center justify-center rounded-md border border-[#00f0ff]/40 bg-[#141030] p-2 text-[#00f0ff] md:hidden"
+          className="inline-flex items-center justify-center rounded-md border border-[#00f0ff]/40 bg-[#141030] p-2 text-[#00f0ff] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -118,8 +142,8 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#00f0ff]/20 bg-[#0d0a1f]/98 px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="border-t border-[#00f0ff]/20 bg-[#0d0a1f]/98 px-4 py-4 lg:hidden">
+          <div className="flex flex-col gap-2.5">
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
@@ -134,6 +158,22 @@ export const Navbar: React.FC = () => {
             >
               Traduções
             </button>
+            <Link
+              to="/fila"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-2 rounded-md px-3 py-2 font-display text-xs font-semibold tracking-wider text-slate-200 uppercase hover:bg-[#00f0ff]/10 hover:text-[#00f0ff]"
+            >
+              <ListOrdered className="h-4 w-4 text-[#00f0ff]" />
+              Fila de Pedidos
+            </Link>
+            <Link
+              to="/fazer-pedido"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-2 rounded-md border border-[#ff2a85]/50 bg-[#ff2a85]/15 px-3 py-2 font-display text-xs font-bold tracking-wider text-white uppercase"
+            >
+              <ClipboardList className="h-4 w-4 text-[#ff2a85]" />
+              Fazer Pedido
+            </Link>
             <button
               type="button"
               onClick={() => handleSectionNav('comunidade')}

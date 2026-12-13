@@ -6,6 +6,9 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { ProjectPage } from './pages/ProjectPage';
 import { AdminPage } from './pages/AdminPage';
+import { RequestFormPage } from './pages/RequestFormPage';
+import { QueuePage } from './pages/QueuePage';
+import { TermsPage } from './pages/TermsPage';
 
 const ScrollManager: React.FC = () => {
   const { pathname } = useLocation();
@@ -26,6 +29,9 @@ export const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/projeto/:id" element={<ProjectPage />} />
+              <Route path="/fazer-pedido" element={<RequestFormPage />} />
+              <Route path="/fila" element={<QueuePage />} />
+              <Route path="/termos" element={<TermsPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

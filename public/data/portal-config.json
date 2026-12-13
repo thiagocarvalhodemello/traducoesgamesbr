@@ -13,7 +13,18 @@
     "whatsappRoleLabel": "ADM Grupo WhatsApp",
     "whatsappInviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
     "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
-    "carouselIntervalSeconds": 3
+    "carouselIntervalSeconds": 3,
+    "pix": {
+      "pixKey": "",
+      "merchantName": "THIAGO GAMES TRADUCOES",
+      "merchantCity": "PORTO ALEGRE",
+      "minDonationAmount": 5,
+      "suggestedAmounts": [5, 10, 20, 50]
+    },
+    "supabase": {
+      "url": "",
+      "anonKey": ""
+    }
   },
   "carousel": [
     {

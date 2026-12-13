@@ -1,3 +1,16 @@
+export interface PixSettings {
+  pixKey: string;
+  merchantName: string;
+  merchantCity: string;
+  minDonationAmount: number;
+  suggestedAmounts: number[];
+}
+
+export interface SupabaseSettings {
+  url: string;
+  anonKey: string;
+}
+
 export interface PortalSettings {
   siteName: string;
   tagline: string;
@@ -11,6 +24,8 @@ export interface PortalSettings {
   whatsappInviteUrl: string;
   youtubeChannelUrl: string;
   carouselIntervalSeconds?: number;
+  pix?: PixSettings;
+  supabase?: SupabaseSettings;
 }
 
 export interface CarouselSlide {

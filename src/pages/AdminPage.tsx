@@ -13,10 +13,12 @@ import {
   Github,
   Image as ImageIcon,
   KeyRound,
+  ListOrdered,
   Loader2,
   LogOut,
   MessageCircle,
   Plus,
+  QrCode,
   Save,
   Search,
   Settings,
@@ -42,8 +44,10 @@ import {
 import { resolveAssetUrl } from '../utils/assetUrl';
 import { extractYouTubeId } from '../utils/youtube';
 import { YouTubeEmbed } from '../components/YouTubeEmbed';
+import { AdminRequestsTab } from '../components/admin/AdminRequestsTab';
+import { AdminPixTab } from '../components/admin/AdminPixTab';
 
-type AdminTab = 'projects' | 'carousel' | 'settings' | 'publish';
+type AdminTab = 'projects' | 'carousel' | 'requests' | 'pix' | 'settings' | 'publish';
 
 const PLATFORM_PRESETS = [
   'SNES',
@@ -733,6 +737,8 @@ export const AdminPage: React.FC = () => {
           {[
             { id: 'projects' as const, label: 'Projetos do GitHub', icon: FolderGit2 },
             { id: 'carousel' as const, label: 'Carrossel de Novidades', icon: ImageIcon },
+            { id: 'requests' as const, label: 'Fila de Pedidos', icon: ListOrdered },
+            { id: 'pix' as const, label: 'Pix & Banco', icon: QrCode },
             { id: 'settings' as const, label: 'Portal & Retrogamer POA', icon: Settings },
             { id: 'publish' as const, label: 'Backup & Exportação', icon: Download },
           ].map((tab) => {
@@ -1796,6 +1802,16 @@ export const AdminPage: React.FC = () => {
             {JSON.stringify(draft, null, 2)}
           </pre>
         </div>
+      )}
+
+      {/* TAB: FILA DE PEDIDOS */}
+      {activeTab === 'requests' && (
+        <AdminRequestsTab actorName={adminSession.username} />
+      )}
+
+      {/* TAB: PIX & BANCO */}
+      {activeTab === 'pix' && (
+        <AdminPixTab draft={draft} updateDraft={updateDraft} />
       )}
     </main>
   );

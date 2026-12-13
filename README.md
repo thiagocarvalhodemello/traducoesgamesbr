@@ -45,3 +45,11 @@ npm run build
 3. Em **Repository access**, escolha **Only select repositories** e selecione `traducoesgamesbr`.
 4. Em **Repository permissions → Contents**, selecione **Read and write**.
 5. Gere o token, acesse `#/admin` no seu portal e faça login informando seu usuário do GitHub, o repositório `traducoesgamesbr` e o token.
+
+---
+
+## Como Ativar a Fila de Pedidos Online & Privacidade (Supabase — Grátis)
+
+1. Crie um projeto gratuito em [supabase.com](https://supabase.com) e execute o script [`supabase/schema.sql`](supabase/schema.sql) no **SQL Editor** (ele cria a tabela privada com RLS, a view pública sem WhatsApp/e-mail, a proteção anti-spam e o bucket privado de comprovantes).
+2. No Supabase, vá em **Authentication → Users → Add user** e crie seu usuário ADM (e-mail e senha).
+3. No **Painel ADM → Pix & Banco**, preencha sua **Chave Pix**, **Supabase Project URL** e **Supabase Anon Public Key** e clique em **Salvar e Publicar no GitHub**.
