@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T15:16:45.201Z",
+  "updatedAt": "2026-12-14T15:19:02.553Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -60,6 +60,17 @@
   },
   "carousel": [
     {
+      "id": "slide-1797261413221",
+      "title": "Shin Megami Tensei: Strange Journey",
+      "subtitle": "Tradução PT-BR\nShin Megami Tensei: Strange Journey é um jogo de RPG desenvolvido pela Atlus e publicado pela Atlus em 23 de março de 2010 para Nintendo DS.\n\nProduzido por Shigeru Igari e Kazuma Kaneko, com direção de Eiji Ishida, game design por Hironori Sato e Kazuyuki Yamai e Ken Koga e Kenichi Takamori e Mitsuru Hirata e Sawao Kato e Takumi Matsui e Tatsuya Watanabe e Tsukasa Okayasu e músicas compostas por Shoji Meguro.",
+      "badge": "NOVA TRADUÇÃO",
+      "imageUrl": "https://bdjogos.com.br/capas/8003-shin-megami-tensei-strange-journey-nintendo-ds-capa-1.jpg?v=20250823174444",
+      "linkUrl": "#/projeto/shin-megami-tensei-strange-journey-nds-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 0
+    },
+    {
       "id": "slide-1797194468290",
       "title": "Shin Megami Tensei Devil Survivor",
       "subtitle": "Descreva aqui o lançamento da nova tradução ou atualização.",
@@ -68,7 +79,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-devil-survivor-nds-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 0
+      "order": 1
     },
     {
       "id": "slide-1796579434939",
@@ -79,7 +90,7 @@
       "linkUrl": "#/projeto/sands-of-destruction-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 1
+      "order": 2
     },
     {
       "id": "slide-1796587336392",
@@ -90,7 +101,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-persona-psp-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 2
+      "order": 3
     },
     {
       "id": "slide-portal-oficial",
@@ -101,7 +112,7 @@
       "linkUrl": "#projetos",
       "ctaLabel": "Ver Traduções",
       "active": true,
-      "order": 3
+      "order": 4
     },
     {
       "id": "slide-youtube-showcase",
@@ -112,7 +123,7 @@
       "linkUrl": "https://www.youtube.com/live/KjVfBwJ-6ug?si=BN9dYOXTizVH2P0S",
       "ctaLabel": "Assistir video",
       "active": true,
-      "order": 4
+      "order": 5
     },
     {
       "id": "slide-grupo-retrogamer-poa",
@@ -123,7 +134,7 @@
       "linkUrl": "#comunidade",
       "ctaLabel": "Conhecer Comunidade",
       "active": true,
-      "order": 5
+      "order": 6
     }
   ],
   "projects": [
