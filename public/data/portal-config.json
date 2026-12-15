@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T00:33:43.766Z",
+  "updatedAt": "2026-12-15T00:36:23.761Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -182,11 +182,11 @@
       "repoName": "bleach-the-3rd-phantom-ptbr",
       "displayName": "Bleach The 3rd Phantom",
       "platform": "Nintendo DS",
-      "status": "Beta Aberto",
+      "status": "Em Revisão",
       "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "https://m.media-amazon.com/images/I/81QKp+Er71L._SX522_.jpg",
-      "customSummary": "Tradução para Português do Brasil (pt-BR) de Bleach: The 3rd Phantom para Nintendo DS.",
+      "customSummary": "Tradução de Bleach: The 3rd Phantom e também versão UnDub agora completo em pt-br para Nintendo DS.",
       "tags": [
         "NDS"
       ],
