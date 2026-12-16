@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T00:28:12.656Z",
+  "updatedAt": "2026-12-16T02:59:28.405Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -71,6 +71,17 @@
       "order": 0
     },
     {
+      "id": "slide-1796587336392",
+      "title": "Shin Megami Tensei Persona video Legendados",
+      "subtitle": "11 vídeos/cutscenes legendados em pt-BR em , substituídos in-place (mesmo LBA e tamanho original) em colaboração com Meduza Traduções houve alguns refinamentos na tradução deixando a experiência ainda melhor que antes.",
+      "badge": "Nova Atualização",
+      "imageUrl": "https://superretro.com.au/cdn/shop/files/shin-megami-tensei-persona-psp-22727-554734_600x.jpg?v=1720259339",
+      "linkUrl": "#/projeto/shin-megami-tensei-persona-psp-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 1
+    },
+    {
       "id": "slide-1797294994779",
       "title": "bleach the 3rd phantom UNDUB",
       "subtitle": "Atendendo a fila de pedidos foi liberado na versão UNDUB o patch de tradução com algumas melhorias como tradução de Menus e Graficos.",
@@ -79,7 +90,7 @@
       "linkUrl": "#/projeto/bleach-the-3rd-phantom-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 1
+      "order": 2
     },
     {
       "id": "slide-1797261413221",
@@ -90,7 +101,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-strange-journey-nds-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 2
+      "order": 3
     },
     {
       "id": "slide-1797194468290",
@@ -101,7 +112,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-devil-survivor-nds-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 3
+      "order": 4
     },
     {
       "id": "slide-1796579434939",
@@ -110,17 +121,6 @@
       "badge": "LANÇAMENTO",
       "imageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
       "linkUrl": "#/projeto/sands-of-destruction-ptbr",
-      "ctaLabel": "Conferir Agora",
-      "active": true,
-      "order": 4
-    },
-    {
-      "id": "slide-1796587336392",
-      "title": "Shin Megami Tensei Persona",
-      "subtitle": "v1.6 (Atual):\nCorreção das opções \"N\" → \"Não\" no EBOOT.BIN/BOOT.BIN (menus de escolha [0] e [4], além da resposta de conversa com demônio em 0x2ACCD0).\nCorreção de 89 espaços gravados como 0x0000 (terminador nulo no renderizador 0x1EA00) para 0x8140 em 57 opções de 30 menus da tabela de escolhas (0x2C05CC), resolvendo o truncamento de textos como Voto: Mark / Voto: Brown.\nTradução da opção restante \"No, I don't.\" → \"Não tenho.\" no menu de escolha [2].",
-      "badge": "Nova Atualização",
-      "imageUrl": "https://superretro.com.au/cdn/shop/files/shin-megami-tensei-persona-psp-22727-554734_600x.jpg?v=1720259339",
-      "linkUrl": "#/projeto/shin-megami-tensei-persona-psp-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
       "order": 5
@@ -337,7 +337,7 @@
       "tags": [
         "PSP"
       ],
-      "featured": false,
+      "featured": true,
       "visible": true,
       "order": 8,
       "isDemo": false
