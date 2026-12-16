@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T23:28:26.594Z",
+  "updatedAt": "2026-12-16T00:24:38.003Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -405,6 +405,25 @@
       "featured": false,
       "visible": true,
       "order": 12,
+      "isDemo": false
+    },
+    {
+      "id": "steel-empire-md-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "steel-empire-md-ptbr",
+      "displayName": "Steel Empire",
+      "platform": "Mega Drive",
+      "status": "Em Progresso",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://www.vgdb.com.br/gf/fotos/games/media_24337/steel-empire-24337.jpg",
+      "customSummary": "Seguinto solicitação de pedido de tradução foi realizado a Tradução completa para Português do Brasil (PT-BR) de Steel Empire (Mega Drive / Genesis)\n\nThe Legend of Steel Empire no Nintendo Switch não é um jogo de RPG, e sim um shoot 'em up (jogo de navinha/tiro com rolagem lateral) de estética steampunk. Ele traz os gráficos melhorados em HD a partir do remake lançado para o Nintendo 3DS em 2014 (baseado no clássico original de 1992 para Mega Drive/Genesis).\n\nComo o jogo funciona\n\n• Gênero e ritmo: Ação arcade de tiro lateral com foco em desviar de padrões de projéteis, enfrentar chefes e buscar recordes, com duração relativamente curta (cerca de uma hora por campanha).\n• Tiro para frente e para trás: Diferente de muitos clássicos do estilo, você pode atirar tanto para a frente quanto para trás para lidar com inimigos que vêm dos dois lados.\n• Escolha de aeronave: Você escolhe entre diferentes modelos — como um avião mais rápido e ágil ou uma nave/dirigível maior com mais resistência e poder de fogo.\n• Dificuldade e modos: Conta com diferentes níveis de dificuldade e foco em rejogabilidade para melhorar pontuações e conquistas.",
+      "tags": [
+        "Shoot 'em Up"
+      ],
+      "featured": true,
+      "visible": true,
+      "order": 13,
       "isDemo": false
     }
   ]
