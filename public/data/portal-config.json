@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T00:24:38.003Z",
+  "updatedAt": "2026-12-16T00:25:46.636Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -413,7 +413,7 @@
       "repoName": "steel-empire-md-ptbr",
       "displayName": "Steel Empire",
       "platform": "Mega Drive",
-      "status": "Em Progresso",
+      "status": "100% Concluído",
       "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "https://www.vgdb.com.br/gf/fotos/games/media_24337/steel-empire-24337.jpg",
