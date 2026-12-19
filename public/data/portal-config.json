@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:26:47.786Z",
+  "updatedAt": "2026-12-19T18:53:19.545Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -454,7 +454,7 @@
       "repoName": "999-traducao-ptbr",
       "displayName": "999: Nine Hours, Nine Persons, Nine Doors",
       "platform": "Nintendo DS",
-      "status": "Beta Aberto",
+      "status": "100% Concluído",
       "progress": 100,
       "youtubeUrl": "https://youtu.be/_NQDitpqY4E",
       "coverImageUrl": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/9hrs9prs9drs.png",
