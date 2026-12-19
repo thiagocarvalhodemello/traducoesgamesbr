@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:16:02.389Z",
+  "updatedAt": "2026-12-19T18:26:47.786Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -9,24 +9,24 @@
     "portalRepoOwner": "thiagocarvalhodemello",
     "portalRepoName": "traducoesgamesbr",
     "portalRepoBranch": "main",
-    "whatsappGroupName": "Grupo Retrogamer POA",
+    "whatsappGroupName": "Grupo Delta Studios Traduções",
     "whatsappRoleLabel": "ADM Grupo WhatsApp",
-    "whatsappInviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
+    "whatsappInviteUrl": "https://chat.whatsapp.com/JOjG7h8O6vQ2kwo53NCZot",
     "whatsappGroups": [
-      {
-        "id": "retrogamer-poa",
-        "name": "Grupo Retrogamer POA",
-        "roleLabel": "ADM Grupo WhatsApp",
-        "description": "Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores em Porto Alegre e região.",
-        "inviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
-        "active": true
-      },
       {
         "id": "grupo-1797703853215",
         "name": "Grupo Delta Studios Traduções",
         "roleLabel": "ADM Grupo WhatsApp",
         "description": "Comunidade de Traduções, ROM Hacking e Preservação de Games",
         "inviteUrl": "https://chat.whatsapp.com/JOjG7h8O6vQ2kwo53NCZot",
+        "active": true
+      },
+      {
+        "id": "retrogamer-poa",
+        "name": "Grupo Retrogamer POA",
+        "roleLabel": "ADM Grupo WhatsApp",
+        "description": "Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores em Porto Alegre e região.",
+        "inviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
         "active": true
       }
     ],
