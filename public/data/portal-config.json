@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T15:18:10.284Z",
+  "updatedAt": "2026-12-19T15:20:05.618Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -168,6 +168,17 @@
       "ctaLabel": "Conferir Agora",
       "active": true,
       "order": 9
+    },
+    {
+      "id": "slide-1797693494282",
+      "title": "999: Nine Hours, Nine Persons, Nine Doors",
+      "subtitle": "Tradução completa para português brasileiro de 999: Nine Hours, Nine Persons, Nine Doors (Nintendo DS, versão USA), feita por Traduções: TheNobre.\n",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/9hrs9prs9drs.png",
+      "linkUrl": "#/projeto/999-traducao-ptbr",
+      "ctaLabel": "Conferir Agora",
+      "active": true,
+      "order": 10
     }
   ],
   "projects": [
