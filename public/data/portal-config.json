@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T16:22:57.644Z",
+  "updatedAt": "2026-12-20T23:26:26.190Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -481,6 +481,25 @@
       "order": 14,
       "isDemo": false,
       "patchFilePath": ""
+    },
+    {
+      "id": "glory-of-heracles-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "glory-of-heracles-ptbr",
+      "displayName": "Glory Of Heracles",
+      "platform": "Nintendo DS",
+      "status": "100% Concluído",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://assets-prd.ignimgs.com/2022/04/07/gloryofherc-1649354487577.jpg?crop=1%3A1%2Csmart&format=jpg&auto=webp&quality=80",
+      "customSummary": "Tradução completa para Português do Brasil (PT-BR) de Glory of Heracles (Nintendo DS) — Traduções: TheNobre\n\nGlory of Heracles é um jogo de RPG que leva os jogadores à Grécia Antiga, com deuses e monstros de fundo. A premissa é interessante, mas o jogo acaba sendo visto como genérico e sem inspiração. Você joga como Hércules, mas a história é fraca, com personagens que não lembram de seu passado, criando pouca relevância para a trama. O progresso é demorado até você chegar ao Monte Olimpo e a narrativa é cheia de diálogos ruins, como \"Não seja um canalha, Aquiles\".\n\nOs combates são fáceis e o jogo possui um modo de ataque automático, mas as batalhas ocorrem com muita frequência, tornando a experiência cansativa. Apesar de ter várias mecânicas tradicionais, elas não se destacam ou são memoráveis. O jogo inclui atividades como rezar em templos e melhorar armas, mas essas opções não têm impacto real, já que a jogabilidade se reduz a apertar um botão para ataques.\n\nSem uma história atraente ou combates emocionantes, Glory of Heracles não oferece muitos motivos para ser jogado, servindo apenas como um RPG funcional.",
+      "tags": [
+        "RPG"
+      ],
+      "featured": true,
+      "visible": true,
+      "order": 15,
+      "isDemo": false
     }
   ]
 }
