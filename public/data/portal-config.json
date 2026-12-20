@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T02:04:01.691Z",
+  "updatedAt": "2026-12-20T02:05:03.814Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -64,8 +64,8 @@
       "title": "Avalon Code — Tradução PT-BR Completa!",
       "subtitle": "O Livro da Profecia agora fala português: texto, gráficos e menus traduzidos, abertura e música legendadas — versões USA e UNDUB. Traduções: TheNobre",
       "badge": "LANÇAMENTO",
-      "imageUrl": "./images/slide-portal.svg",
-      "linkUrl": "https://static.wikia.nocookie.net/english-otome-games/images/7/74/Avalon_code.jpg/revision/latest?cb=20160129044408",
+      "imageUrl": "https://static.wikia.nocookie.net/english-otome-games/images/7/74/Avalon_code.jpg/revision/latest?cb=20160129044408",
+      "linkUrl": "#/projeto/avalon-code-ptbr",
       "ctaLabel": "Baixar Agora",
       "active": true,
       "order": 0
