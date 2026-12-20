@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T23:26:26.190Z",
+  "updatedAt": "2026-12-20T23:29:25.347Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -181,14 +181,14 @@
       "order": 10
     },
     {
-      "id": "slide-1797294994684",
-      "title": "Nova Novidade do Portal",
-      "subtitle": "Descreva aqui o lançamento da nova tradução ou atualização.",
+      "id": "slide-1797809233963",
+      "title": "Glory of Heracles — Tradução PT-BR Completa!",
+      "subtitle": "A aventura na Grécia antiga agora em português brasileiro! Tradução 100% completa para Nintendo DS — Traduções: TheNobre. Baixe o patch e jogue!",
       "badge": "LANÇAMENTO",
-      "imageUrl": "./images/slide-portal.svg",
-      "linkUrl": "#projetos",
-      "ctaLabel": "Conferir Agora",
-      "active": false,
+      "imageUrl": "https://assets-prd.ignimgs.com/2022/04/07/gloryofherc-1649354487577.jpg?crop=1%3A1%2Csmart&format=jpg&auto=webp&quality=80",
+      "linkUrl": "#/projeto/glory-of-heracles-ptbr",
+      "ctaLabel": "BAIXAR AGORA",
+      "active": true,
       "order": 11
     }
   ],
