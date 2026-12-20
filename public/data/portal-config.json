@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T02:00:54.362Z",
+  "updatedAt": "2026-12-20T02:02:39.181Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -179,6 +179,17 @@
       "ctaLabel": "Conferir Agora",
       "active": false,
       "order": 10
+    },
+    {
+      "id": "slide-1797732073379",
+      "title": "Avalon Code — Tradução PT-BR Completa!",
+      "subtitle": "O Livro da Profecia agora fala português: texto, gráficos e menus traduzidos, abertura e música legendadas — versões USA e UNDUB. Traduções: TheNobre",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "./images/slide-portal.svg",
+      "linkUrl": "#/projeto/avalon-code-ptbr",
+      "ctaLabel": "Baixar Agora",
+      "active": true,
+      "order": 11
     }
   ],
   "projects": [
