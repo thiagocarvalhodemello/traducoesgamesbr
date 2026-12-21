@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T20:51:09.838Z",
+  "updatedAt": "2026-12-21T20:56:49.520Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -314,10 +314,10 @@
       "displayName": "Super Robot Taisen Og Saga Endless Frontier ",
       "platform": "Nintendo DS",
       "status": "100% Concluído",
-      "progress": 99,
+      "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "https://bdjogos.com.br/capas/11433-super-robot-taisen-og-saga-endless-frontier-nintendo-ds-capa-1.jpg?v=20250823174444",
-      "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Super Robot Taisen OG Saga: Endless Frontier para Nintendo DS (versão USA).\n\nRevisão completa da tradução para português brasileiro.\n\nO que mudou nesta revisão\nNarração de abertura traduzida (14 telas)\nBotões da tela de título: NOVO JOGO / CARREGAR\nMenus gráficos redesenhados: FRENTE / TRÁS, PRÓX. e rótulos de status e loja\nTela de save e tela de batalha mantidas no padrão original do jogo, por decisão do projeto\nNomes das lojas traduzidos\nDescrições dos golpes dos personagens jogáveis traduzidas\nTítulos de música do Teste de BGM traduzidos\nCréditos finais com cargos traduzidos e crédito da tradução\nCrédito \"Traduções: TheNobre\" na tela de título\nBanner do DS atualizado com o crédito da tradução\n\n\n",
+      "customSummary": "Tradução 100% completa e revisada para PT-BR, versões USA e UNDUB: diálogos, abertura, menus gráficos, lojas e créditos em português brasileiro do começo ao fim (tela de save e tela de batalha no padrão original, por decisão do projeto). — Traduções: TheNobre",
       "tags": [
         "DS"
       ],
