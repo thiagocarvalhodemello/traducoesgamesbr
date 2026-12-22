@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:06:28.659Z",
+  "updatedAt": "2026-12-22T03:08:46.981Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -60,6 +60,17 @@
   },
   "carousel": [
     {
+      "id": "slide-1797908810000",
+      "title": "Mugen no Frontier EXCEED",
+      "subtitle": "Tradução PT-BR 100% completa e revisada, com abertura legendada!",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "https://media.vgm.io/releases/32/22323/22323-1705347795.png",
+      "linkUrl": "#/projeto/mugen-no-frontier-exceed-ptbr",
+      "ctaLabel": "BAIXAR AGORA",
+      "active": true,
+      "order": 0
+    },
+    {
       "id": "slide-1797809233963",
       "title": "Glory of Heracles — Tradução PT-BR Completa!",
       "subtitle": "A aventura na Grécia antiga agora em português brasileiro! Tradução 100% completa para Nintendo DS — Traduções: TheNobre. Baixe o patch e jogue!",
@@ -68,7 +79,7 @@
       "linkUrl": "#/projeto/glory-of-heracles-ptbr",
       "ctaLabel": "BAIXAR AGORA",
       "active": true,
-      "order": 0
+      "order": 1
     },
     {
       "id": "slide-1797732073379",
@@ -79,7 +90,7 @@
       "linkUrl": "#/projeto/avalon-code-ptbr",
       "ctaLabel": "Baixar Agora",
       "active": true,
-      "order": 1
+      "order": 2
     },
     {
       "id": "slide-1797693494282",
@@ -90,7 +101,7 @@
       "linkUrl": "#/projeto/999-traducao-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 2
+      "order": 3
     },
     {
       "id": "slide-1797380752178",
@@ -101,7 +112,7 @@
       "linkUrl": "#/projeto/steel-empire-md-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 3
+      "order": 4
     },
     {
       "id": "slide-1797294994779",
@@ -112,7 +123,7 @@
       "linkUrl": "#/projeto/bleach-the-3rd-phantom-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 4
+      "order": 5
     },
     {
       "id": "slide-1797261413221",
@@ -123,7 +134,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-strange-journey-nds-ptbr",
       "ctaLabel": "Baixe Agora",
       "active": true,
-      "order": 5
+      "order": 6
     },
     {
       "id": "slide-1797194468290",
@@ -134,7 +145,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-devil-survivor-nds-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 6
+      "order": 7
     },
     {
       "id": "slide-1796579434939",
@@ -145,7 +156,7 @@
       "linkUrl": "#/projeto/sands-of-destruction-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 7
+      "order": 8
     },
     {
       "id": "slide-1796587336392",
@@ -156,7 +167,7 @@
       "linkUrl": "#/projeto/shin-megami-tensei-persona-psp-ptbr",
       "ctaLabel": "Conferir Agora",
       "active": true,
-      "order": 8
+      "order": 9
     },
     {
       "id": "slide-portal-oficial",
@@ -167,7 +178,7 @@
       "linkUrl": "#projetos",
       "ctaLabel": "Ver Traduções",
       "active": false,
-      "order": 9
+      "order": 10
     },
     {
       "id": "slide-youtube-showcase",
@@ -178,7 +189,7 @@
       "linkUrl": "https://www.youtube.com/live/KjVfBwJ-6ug?si=BN9dYOXTizVH2P0S",
       "ctaLabel": "Assistir video",
       "active": false,
-      "order": 10
+      "order": 11
     },
     {
       "id": "slide-grupo-retrogamer-poa",
@@ -189,7 +200,7 @@
       "linkUrl": "#comunidade",
       "ctaLabel": "Conhecer Comunidade",
       "active": true,
-      "order": 11
+      "order": 12
     }
   ],
   "projects": [
