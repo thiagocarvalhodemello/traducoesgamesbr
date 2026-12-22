@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T20:56:49.520Z",
+  "updatedAt": "2026-12-22T03:06:28.659Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -392,18 +392,19 @@
       "repoName": "mugen-no-frontier-exceed-ptbr",
       "displayName": "Mugen No Frontier Exceed",
       "platform": "Nintendo DS",
-      "status": "Em Revisão",
+      "status": "100% Concluído",
       "progress": 100,
       "youtubeUrl": "",
       "coverImageUrl": "https://upload.wikimedia.org/wikipedia/pt/0/06/SRT_OG_Saga_Endless_Frontier_Exceed_capa.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
-      "customSummary": "Tradução completa em Português do Brasil (PT-BR) de Mugen no Frontier EXCEED: Super Robot Taisen OG Saga para Nintendo DS (versão Japan).",
+      "customSummary": "Revisão completa da tradução de Mugen no Frontier EXCEED para\nportuguês brasileiro. Diálogos da história, tutoriais, itens,\ngolpes, espíritos e créditos finais em PT-BR; abertura legendada\n(UNCHAIN∞WORLD) com som; menus gráficos redesenhados\n(NOVO JOGO/CARREGAR, SALVAR, CARREGAR, APAGAR); painel da party\n-FRENTE- / -TRÁS-; HUD de batalha em português (DEFESA, DEF.,\nBARRA-E/F, ALVO HP, SUPORTE, VAGO, PRÓX. JOGADOR); rótulos da\nloja traduzidos e textos de menus sem corte. Crédito\n\"Traduções: TheNobre\" na tela de título e no banner do DS.\nAplique o patch sobre a ROM japonesa limpa (CRC32 4770E0EA);\no resultado tem CRC32 0F273489.",
       "tags": [
         "DS"
       ],
-      "featured": false,
+      "featured": true,
       "visible": true,
       "order": 10,
-      "isDemo": false
+      "isDemo": false,
+      "patchFilePath": "RPG, Nintendo DS, Super Robot Taisen, PT-BR, Abertura Legendada"
     },
     {
       "id": "shin-megami-tensei-devil-survivor-nds-ptbr",
