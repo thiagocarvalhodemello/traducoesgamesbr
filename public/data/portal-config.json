@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T18:25:23.404Z",
+  "updatedAt": "2026-12-25T18:48:31.763Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -386,7 +386,7 @@
       "platform": "Nintendo DS",
       "status": "100% Concluído",
       "progress": 100,
-      "youtubeUrl": "",
+      "youtubeUrl": "https://youtu.be/Hz1KXkZEzHo",
       "coverImageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
       "customSummary": "Revisão completa da tradução de Sands of Destruction para português brasileiro. Diálogos, itens, habilidades e descrições em PT-BR; 429 gráficos redesenhados em fonte legível (menu principal, Grupo, Inventário, Customizar sem crash, Opções, loja completa, tela de Resultado/Espólios e palavras de batalha como CADEIA, BLOQUEIO e CRÍTICO); menu Wi-Fi traduzido, 398 placas de locais e cargos dos créditos finais em português; cena final legendada com o áudio original preservado. Crédito \"Traduções: TheNobre\" na tela de título e no banner do DS. Aplique o patch sobre a ROM USA limpa (CRC32 29C604EF); o resultado tem CRC32 15B145D2.",
       "tags": [
