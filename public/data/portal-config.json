@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T18:23:42.497Z",
+  "updatedAt": "2026-12-25T18:25:23.404Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -150,11 +150,11 @@
     {
       "id": "slide-1796579434939",
       "title": "Sands of Destruction",
-      "subtitle": "Tradução para Português Brasileiro (pt-BR)",
+      "subtitle": "Tradução PT-BR 100% completa e revisada, com cena final legendada!",
       "badge": "LANÇAMENTO",
       "imageUrl": "https://m.media-amazon.com/images/I/61cQHN995dL._SX342_SY445_QL70_FMwebp_.jpg",
       "linkUrl": "#/projeto/sands-of-destruction-ptbr",
-      "ctaLabel": "Conferir Agora",
+      "ctaLabel": "BAIXAR AGORA",
       "active": true,
       "order": 8
     },
