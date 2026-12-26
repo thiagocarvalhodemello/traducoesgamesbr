@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T18:08:53.538Z",
+  "updatedAt": "2026-12-26T18:23:28.223Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -27,7 +27,7 @@
         "roleLabel": "ADM Grupo WhatsApp",
         "description": "Comunidade de colecionismo e fãs de Retrogames, consoles físicos e emuladores em Porto Alegre e região.",
         "inviteUrl": "https://chat.whatsapp.com/LAB5YRzPkSdFzJ5jOPXdsG",
-        "active": true
+        "active": false
       }
     ],
     "youtubeChannelUrl": "https://youtube.com/@thiago_oak_games?si=0OT272vgpGxaNDxK",
