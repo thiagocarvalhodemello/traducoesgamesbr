@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T13:46:53.908Z",
+  "updatedAt": "2026-12-26T18:03:49.582Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -514,6 +514,28 @@
       "featured": true,
       "visible": true,
       "order": 15,
+      "isDemo": false
+    },
+    {
+      "id": "solatorobo-ptbr",
+      "repoOwner": "thiagocarvalhodemello",
+      "repoName": "solatorobo-ptbr",
+      "displayName": "Solatorobo - Red the Hunter",
+      "platform": "Nintendo DS",
+      "status": "100% Concluído",
+      "progress": 100,
+      "youtubeUrl": "",
+      "coverImageUrl": "https://bdjogos.com.br/capas/5359-Solatorobo-Red-the-Hunter-Nintendo-DS-capa-1.jpg?v=20250823174444",
+      "customSummary": "Tradução 100% completa para PT-BR, feita do zero: diálogos, menus, gráficos redesenhados, créditos e vídeos de abertura legendados. — Traduções: TheNobre",
+      "tags": [
+        "DS",
+        "RPG de ação",
+        "Solatorobo",
+        "Tradução Completa"
+      ],
+      "featured": true,
+      "visible": true,
+      "order": 16,
       "isDemo": false
     }
   ]
