@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T18:03:49.582Z",
+  "updatedAt": "2026-12-26T18:05:51.046Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -201,6 +201,17 @@
       "ctaLabel": "Conhecer Comunidade",
       "active": true,
       "order": 12
+    },
+    {
+      "id": "slide-1798308234250",
+      "title": "Solatorobo: Red the Hunter PT-BR",
+      "subtitle": "A aventura de Red e Chocolat pelo arquipélago de Shepherd, agora em português brasileiro do começo ao fim. Diálogos completos página a página, menus e gráficos redesenhados, tutoriais, missões, biblioteca do jogo, créditos de abertura e finais em PT-BR e os vídeos de abertura legendados com o áudio original. Crédito da tradução na tela de título e no banner do DS.",
+      "badge": "LANÇAMENTO",
+      "imageUrl": "https://bdjogos.com.br/capas/5359-Solatorobo-Red-the-Hunter-Nintendo-DS-capa-1.jpg?v=20250823174444",
+      "linkUrl": "#/projeto/solatorobo-ptbr",
+      "ctaLabel": "BAIXAR AGORA",
+      "active": true,
+      "order": 13
     }
   ],
   "projects": [
