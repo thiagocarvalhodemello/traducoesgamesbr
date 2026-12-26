@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T13:42:06.751Z",
+  "updatedAt": "2026-12-26T13:44:25.989Z",
   "settings": {
     "siteName": "Thiago Games Traduções",
     "tagline": "Preservando clássicos em Português Brasileiro com ROM Hacking, revisão técnica e paixão retro.",
@@ -327,7 +327,7 @@
       "status": "100% Concluído",
       "progress": 100,
       "youtubeUrl": "",
-      "coverImageUrl": "https://upload.wikimedia.org/wikipedia/pt/a/a7/SRT_OG_Saga_Endless_Frontier_capa.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+      "coverImageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d8/Super_Robot_Taisen_OG_Saga_U.S_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
       "customSummary": "Tradução 100% completa e revisada para PT-BR, versões USA e UNDUB: diálogos, abertura, menus gráficos, lojas e créditos em português brasileiro do começo ao fim (tela de save e tela de batalha no padrão original, por decisão do projeto). — Traduções: TheNobre",
       "tags": [
         "DS"
